@@ -1,0 +1,158 @@
+/* =====================================================================
+   FILMES E SÉRIES (filmes.html)
+   Mesmo visual da loja (base.css); aqui ficam só as animações e o leque.
+   ===================================================================== */
+
+.pagina-filmes { --f-suave: cubic-bezier(0.2, 0.8, 0.2, 1); }
+.pagina-filmes section[id] { scroll-margin-top: var(--altura-topo); }
+
+.pagina-filmes .cabecalho-secao { display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; margin: 0 0 24px; }
+.pagina-filmes .cabecalho-secao h2 { font-size: clamp(1.6rem, 3.4vw, 2.6rem); }
+.pagina-filmes .cabecalho-secao a { font-family: var(--fonte-titulo); font-size: 0.9rem; font-weight: 600; }
+
+/* filmes.html abre direto na grade (fundo claro): topo sempre escuro para o menu ficar legível */
+
+.botao-vidro { background: rgba(255, 255, 255, 0.12); border-color: rgba(255, 255, 255, 0.5); color: #fff; backdrop-filter: blur(6px); }
+.botao-vidro:hover { background: rgba(255, 255, 255, 0.25); }
+
+/* ---------- carregamento ---------- */
+.f-carrega { position: fixed; inset: 0; z-index: 5000; background: var(--verde-noite); color: #fff; display: grid; place-content: center; justify-items: center; gap: 22px; font-size: 0.85rem; transition: transform 0.8s cubic-bezier(0.7, 0, 0.2, 1); }
+.f-carrega img { height: 54px; }
+.f-carrega i { width: 220px; height: 3px; border-radius: 3px; background: var(--vermelho); transform-origin: left; transform: scaleX(var(--p, 0)); }
+.f-carrega.pronto { transform: translateY(-100%); }
+
+/* capa para títulos sem pôster */
+.f-capa { width: 100%; height: 100%; display: flex; align-items: flex-end; padding: 18px; background: radial-gradient(circle at 1px 1px, rgba(255, 255, 255, 0.16) 1px, transparent 1.5px) 0 0 / 9px 9px, linear-gradient(150deg, var(--c1), var(--c2)); container-type: inline-size; }
+.pagina-filmes a:has(> .f-capa) { text-decoration: none; }
+.f-capa b { font: 800 12cqi/1.05 var(--fonte-titulo); color: #fff; text-shadow: 0 2px 14px rgba(0, 0, 0, 0.5); overflow-wrap: anywhere; }
+
+/* ===================== CENAS (palco fixo) ===================== */
+.f-filme { position: relative; }
+.f-ancora { position: absolute; left: 0; width: 1px; height: 1px; }
+.f-palco { position: sticky; top: 0; height: 100vh; overflow: hidden; background: var(--fundo); perspective: 1400px; }
+.f-cor { position: absolute; inset: 0; background: var(--fundo-a, var(--verde-noite)); clip-path: inset(0 50%); transition: background-color 0.7s; }
+.f-cena { position: absolute; inset: 0; visibility: hidden; pointer-events: none; }
+.f-cena :is(a, button, .f-leque) { pointer-events: auto; }
+.f-clara { color: #fff; }
+
+/* "plano": imagem que voa, gira e muda de tamanho pela tela */
+.f-plano { position: absolute; left: 0; top: 0; overflow: hidden; visibility: hidden; background: var(--verde-noite); will-change: transform, width, height; backface-visibility: visible; color: #fff; }
+.f-plano > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: scale(var(--z, 1)); }
+.f-plano > i { position: absolute; inset: 0; background: var(--cor-tinta, #e62429); mix-blend-mode: color; opacity: var(--t, 0); pointer-events: none; }
+.f-plano::after { content: ""; position: absolute; inset: 0; background: rgba(8, 18, 13, var(--escuro, 0)); pointer-events: none; }
+.f-plano > b { position: absolute; left: 18px; top: 16px; z-index: 1; font: 600 0.85rem var(--fonte-titulo); text-shadow: 0 1px 10px #000; }
+
+/* textos que sobem linha por linha */
+.f-linha { display: block; overflow: hidden; padding-bottom: 0.08em; }
+.f-linha > span { display: block; opacity: var(--o, 0); transform: translateY(var(--y, 100%)); }
+.f-titulo { font-size: clamp(1.7rem, min(4.2vw, 7.4vh), 3.9rem); font-weight: 700; letter-spacing: -0.03em; line-height: 1.08; }
+.f-texto { font-size: 0.95rem; line-height: 1.5; max-width: 30ch; }
+
+/* abertura */
+.f-cena.f-off a { pointer-events: none; }
+.f-abertura { color: #fff; }
+.f-nota { position: absolute; left: var(--margem-tela); top: calc(var(--altura-topo) + 34px); }
+.f-gigante { position: absolute; right: var(--margem-tela); bottom: 130px; left: var(--margem-tela); font-size: clamp(3.2rem, min(10.4vw, 17.5vh), 10rem); font-weight: 700; letter-spacing: -0.05em; line-height: 0.94; text-shadow: 0 4px 30px rgba(0, 0, 0, 0.3); }
+.f-gigante > span { display: block; overflow: hidden; padding: 0 0.06em 0.08em; }
+.f-gigante em { display: block; font-style: normal; transform: translateY(105%); transition: transform 1.1s var(--f-suave); }
+.f-gigante > span:nth-child(1) { padding-left: 30%; }
+.f-gigante > span:nth-child(2) { padding-left: 37%; }
+.f-gigante > span:nth-child(2) em { transition-delay: 0.1s; }
+.f-gigante > span:nth-child(3) em { transition-delay: 0.2s; }
+.f-entrou .f-gigante em { transform: none; }
+.f-botoes { position: absolute; left: var(--margem-tela); bottom: 44px; display: flex; flex-wrap: wrap; gap: 12px; }
+
+/* grade */
+#c-grade .f-titulo { position: absolute; left: var(--margem-tela); top: calc(var(--altura-topo) + 46px); }
+#f-grade-texto { position: absolute; left: var(--margem-tela); bottom: 60px; }
+#c-texto1 .f-titulo { position: absolute; left: var(--margem-tela); top: 30%; }
+#c-texto2 .f-titulo { position: absolute; left: 38%; top: 26%; }
+
+/* joias que se juntam num emblema */
+.f-joia { position: absolute; left: 50%; top: 50%; width: 64px; height: 64px; margin: -32px; background: linear-gradient(140deg, #fff8, transparent 45%), var(--c); clip-path: polygon(50% 0, 93% 25%, 93% 75%, 50% 100%, 7% 75%, 7% 25%); will-change: transform; }
+
+/* números */
+.f-vertical { position: absolute; left: calc(var(--margem-tela) + 10px); top: 50%; writing-mode: vertical-rl; transform: rotate(180deg) translateY(50%); font: 800 min(30vh, 20vw)/0.8 var(--fonte-titulo); letter-spacing: -0.05em; overflow: hidden; }
+.f-vertical span { display: block; transform: translateY(var(--v, -100%)); }
+.f-numeros { position: absolute; right: var(--margem-tela); top: calc(var(--altura-topo) + 40px); width: 20vw; display: grid; gap: 10px; opacity: var(--o, 0); transform: translateY(var(--y, 60px)); }
+.f-numeros > div { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 1px solid var(--borda); padding-bottom: 8px; }
+.f-numeros dd { order: 2; font: 700 2rem/1.2 var(--fonte-titulo); }
+.f-numeros dt { color: var(--texto-2); }
+
+/* coleção: cartas num cilindro */
+#c-colecao .f-titulo { position: absolute; left: var(--margem-tela); top: calc(var(--altura-topo) + clamp(8px, 12vh - 62px, 40px)); }
+.f-leque { position: absolute; left: 0; right: 0; top: 25%; height: 46%; perspective: 1500px; touch-action: pan-y; cursor: grab; user-select: none; outline-offset: -6px; }
+.f-leque:active { cursor: grabbing; }
+.f-carta { position: absolute; left: 50%; top: 50%; width: calc(var(--ch) * 2 / 3); height: var(--ch); margin: calc(var(--ch) / -2) 0 0 calc(var(--ch) / -3); --ch: min(44vh, 400px); border-radius: var(--raio-p); overflow: hidden; background: #111; will-change: transform; }
+.f-carta img { width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+.f-leque-pe { position: absolute; left: 0; right: 0; bottom: 22px; padding: 0 16px; display: grid; grid-template-columns: auto minmax(0, 440px) auto; justify-content: center; align-items: center; gap: 24px; text-align: center; opacity: var(--o, 0); }
+.f-leque-atual { display: grid; justify-items: center; gap: 4px; min-height: 7.2rem; align-content: center; }
+.f-leque-atual > span { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.12em; opacity: 0.8; }
+.f-leque-atual strong { font: 600 1.25rem/1.25 var(--fonte-titulo); margin-bottom: 4px; }
+.f-seta { width: 48px; height: 48px; border: 0; border-radius: 50%; background: #fff; color: var(--texto); font-size: 1.7rem; line-height: 1; cursor: pointer; box-shadow: var(--sombra-forte); }
+
+/* fases */
+#f-fases { position: absolute; inset: 0; perspective: 1400px; pointer-events: none; }
+.f-fase { background: linear-gradient(125deg, var(--c1), var(--c2)); }
+.f-fase-dentro { position: absolute; left: 50%; top: 50%; width: 100vw; height: 100vh; margin: -50vh 0 0 -50vw; }
+.f-fase-fundo { position: absolute; inset: -80px; background-size: cover; background-position: center 25%; filter: blur(22px) brightness(0.5); transform: translateY(calc(var(--par, 0) * -50px)) scale(calc(1.1 - var(--par, 0) * 0.06)); }
+.f-fase-conteudo { position: absolute; inset: var(--altura-topo) 0 0; display: flex; flex-direction: column; justify-content: center; gap: 4vh; max-width: calc(var(--largura-max) + var(--margem-tela) * 2); margin: 0 auto; padding: 20px var(--margem-tela) 30px; }
+.f-fase-nome { transform: translateY(calc((1 - var(--par, 0)) * -70px)); }
+.f-fase-nome h2 { font-size: clamp(2.6rem, min(8vw, 13vh), 7rem); font-weight: 700; letter-spacing: -0.035em; line-height: 1.1; }
+.f-fase-nome p { font-size: 1.05rem; }
+.f-fase-posteres { display: flex; gap: 18px; overflow-x: auto; overflow-y: hidden; scrollbar-width: thin; scrollbar-color: rgba(255, 255, 255, 0.4) transparent; padding: 8px 2px 14px; }
+.f-fase-posteres a { flex: 0 0 auto; width: min(170px, 21vh); aspect-ratio: 2 / 3; border-radius: var(--raio-p); overflow: hidden; box-shadow: 0 10px 26px rgba(0, 0, 0, 0.4); transform: translateY(calc((1 - var(--par, 1)) * (60px + var(--i) * 30px))); }
+.f-fase-posteres img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s; }
+.f-fase-posteres a:hover img { transform: scale(1.06); }
+
+/* fases paradas (filmes.html): um bloco embaixo do outro, sem animação */
+.f-fase-fixa { position: relative; overflow: hidden; color: var(--texto); background: #fff; }
+.f-fase-fixa + .f-fase-fixa { border-top: 1px solid var(--borda); }
+.f-fase-fixa .f-fase-conteudo { z-index: 1; }
+.f-heroi { position: absolute; width: auto; max-width: 26vw; pointer-events: none; user-select: none; transform: rotate(var(--giro, 0deg)); filter: drop-shadow(0 12px 18px rgba(0, 0, 0, 0.12)); }
+.f-heroi-cima-dir, .f-heroi-cima-esq { top: 5%; height: min(280px, 32vh); }
+.f-heroi-baixo-dir, .f-heroi-baixo-esq { bottom: 3%; height: min(190px, 22vh); }
+.f-heroi-cima-dir { right: var(--margem-tela); }
+.f-heroi-cima-esq { left: max(30%, calc(var(--margem-tela) + 380px)); } /* à esquerda, mas depois do título "Fase N" */
+.f-heroi-baixo-esq { left: var(--margem-tela); }
+.f-heroi-baixo-dir { right: var(--margem-tela); }
+@media (max-width: 800px) { .f-heroi { max-width: 34vw; opacity: 0.55; } .f-heroi-cima-esq { left: auto; right: 40%; } }
+.f-fase-fixa .f-fase-posteres { scrollbar-color: rgba(0, 0, 0, 0.25) transparent; }
+.f-fase-fixa .f-fase-posteres a { box-shadow: 0 10px 26px rgba(0, 0, 0, 0.18); }
+.f-fase-fixa .f-fase-conteudo { position: relative; inset: auto; min-height: 90vh; }
+.f-fase-fixa .f-fase-nome, .f-fase-fixa .f-fase-posteres a { transform: none; }
+.f-fase-fixa .f-fase-nome p { color: var(--texto-2); }
+
+/* final */
+.f-palavra { position: absolute; left: 0; right: 0; top: calc(var(--altura-topo) + 26px); text-align: center; font: 800 15.4vw/1 var(--fonte-titulo); letter-spacing: -0.05em; transform: translateY(var(--y, 0)); opacity: var(--o, 0); }
+#c-final .f-texto { position: absolute; left: var(--margem-tela); bottom: 120px; font-size: 1.1rem; }
+#c-final .botao { position: absolute; left: var(--margem-tela); bottom: 50px; }
+
+@media (max-width: 800px) {
+    .f-gigante { bottom: 190px; font-size: 17vw; }
+    .f-gigante > span:nth-child(1) { padding-left: 12%; }
+    .f-gigante > span:nth-child(2) { padding-left: 4%; }
+    #c-texto2 .f-titulo { left: var(--margem-tela); }
+    .f-vertical { top: 32%; left: 6px; font-size: 34vw; }
+    .f-numeros { width: 42vw; }
+    .f-carta { --ch: min(38vh, 300px); }
+    .f-leque-pe { bottom: 84px; gap: 8px; grid-template-columns: auto minmax(0, 1fr) auto; }
+    .f-joia { width: 42px; height: 42px; margin: -21px; }
+    .f-fase-posteres a { width: 130px; }
+}
+
+/* ===================== 5. TODOS OS TÍTULOS ===================== */
+.f-arquivo { padding-top: 60px; padding-bottom: 100px; }
+.f-filtros { display: grid; gap: 18px; }
+#f-achados { margin: 22px 0; }
+#f-grade .produto { transition: opacity 0.9s var(--atraso, 0s), filter 0.9s var(--atraso, 0s), transform 0.6s var(--atraso, 0s), box-shadow 0.25s; }
+#f-grade .produto.po { opacity: 0; filter: blur(9px) saturate(0.2); transform: translate(26px, -18px) skewX(-6deg); pointer-events: none; }
+.f-estalo { position: relative; overflow: hidden; touch-action: none; user-select: none; }
+.f-estalo span { position: relative; }
+.f-estalo i { position: absolute; inset: 0; background: var(--vermelho); transform: scaleX(0); transform-origin: left; transition: transform 0.25s; }
+.f-estalo.segurando i { transform: scaleX(1); transition: transform 1.1s linear; }
+
+@media (prefers-reduced-motion: reduce) {
+    .f-carrega { display: none; }
+    .pagina-filmes * { transition: none !important; }
+}

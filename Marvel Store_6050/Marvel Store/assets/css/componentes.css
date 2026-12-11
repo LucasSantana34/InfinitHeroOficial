@@ -1,0 +1,351 @@
+/* =====================================================================
+   COMPONENTES — peças reaproveitadas em várias páginas
+   janela de produto, capa gerada, carrossel, quantidade, faixa de título,
+   trilha de navegação (breadcrumb), estrelas, estado vazio e etiquetas.
+   ===================================================================== */
+
+/* ===================== FAIXA DE TÍTULO DAS PÁGINAS ===================== */
+
+/* a foto de fundo de cada página é colocada no CSS da página (veja contato.css)
+   ou pelo JavaScript (catálogo, a partir de Loja.categorias) */
+.pagina-topo {
+    min-height: min(max(52.9vh, 34.5vw, 345px), 552px); /* +15% (antes: 46vh, 30vw, 300px, máx. 480px) */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: calc(var(--altura-topo) + 40px) var(--margem-tela) 50px;
+    text-align: center;
+    color: #fff;
+    background: linear-gradient(135deg, #1f3328, #2f4a3a);
+    background-size: cover;
+    background-position: center;
+}
+
+.pagina-topo h1 { font-size: clamp(2.2rem, 5vw, 3.4rem); }
+.pagina-topo p { opacity: 0.8; max-width: 620px; }
+/* banner só com a imagem/vídeo: título e texto escondidos da vista, mas lidos por leitores de tela */
+.pagina-topo.so-banner > :is(h1, h2, p) { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+/* ===================== TRILHA (breadcrumb) ===================== */
+
+.trilha { display: flex; flex-wrap: wrap; gap: 8px; font-size: 0.82rem; color: var(--texto-2); margin: 28px 0; }
+.trilha a { text-decoration: none; }
+.trilha a:hover { color: var(--texto); text-decoration: underline; }
+.trilha li + li::before { content: "/"; margin-right: 8px; opacity: 0.6; }
+
+/* ===================== JANELA DE PRODUTO ===================== */
+
+.produto {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    background: var(--superficie);
+    border-radius: var(--raio);
+    padding: 22px 22px 22px;
+    color: var(--texto);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    transition: transform 0.25s, box-shadow 0.25s;
+}
+
+.produto:hover { transform: translateY(-4px); box-shadow: var(--sombra-forte); }
+
+.produto-link { text-decoration: none; color: inherit; display: flex; flex-direction: column; flex: 1; }
+.produto-link::after { content: ""; position: absolute; inset: 0; border-radius: inherit; } /* janela inteira clicável */
+
+.produto-img { position: relative; height: 190px; }
+
+.produto-img img {
+    position: absolute; inset: 0; margin: auto;
+    max-width: 100%; max-height: 100%;
+    object-fit: contain;
+    transition: opacity 0.4s;
+}
+
+.produto-img .img-2 { opacity: 0; }
+.produto:hover .produto-img.tem-2 .img-1 { opacity: 0; }
+.produto:hover .produto-img.tem-2 .img-2 { opacity: 1; }
+
+.produto-img .capa { height: 100%; }
+
+.produto-cores { display: flex; justify-content: center; gap: 8px; margin: 16px 0 4px; min-height: 12px; }
+.produto-cores span { width: 12px; height: 12px; border-radius: 50%; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.15); }
+
+.produto-cat { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--texto-2); margin-top: 14px; }
+
+.produto-nome {
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.35;
+    min-height: 2.7em;
+    margin-top: 4px;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.produto-precos { margin-top: auto; padding-top: 12px; }
+.produto-precos .preco { font-size: 1.12rem; }
+.produto-parcela { font-size: 0.78rem; color: var(--texto-2); }
+
+.produto-comprar {
+    position: relative; z-index: 1; /* fica acima do link que cobre a janela */
+    margin-top: 14px;
+    white-space: normal;
+}
+
+.produto .estrelas { margin-top: 4px; font-size: 0.75rem; }
+.produto .estrelas-barra { font-size: 0.8rem; letter-spacing: 1px; }
+
+/* etiquetas (Novo, Pré-venda, Kit, -15%) no canto de cima, à esquerda */
+.etiquetas {
+    position: absolute; z-index: 2;
+    top: 14px; left: 14px;
+    display: flex; flex-wrap: wrap; gap: 6px;
+    pointer-events: none;
+}
+
+.etiqueta {
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: #fff1e8;
+    color: var(--laranja);
+    font-family: var(--fonte-titulo);
+    font-size: 0.72rem;
+    font-weight: 600;
+}
+
+.etiqueta.desconto { background: var(--vermelho); color: #fff; }
+.etiqueta.pre-venda { background: #eaf0ff; color: #2a4bb0; }
+.etiqueta.esgotado { background: var(--superficie-2); color: var(--texto-2); }
+
+/* coração de favoritos (canto de cima, à direita) */
+.favoritar {
+    position: absolute; z-index: 2;
+    top: 10px; right: 10px;
+    width: 36px; height: 36px;
+    border: none; border-radius: 50%;
+    background: rgba(255, 255, 255, 0.92);
+    box-shadow: 0 1px 6px rgba(0, 0, 0, 0.12);
+    display: grid; place-items: center;
+    cursor: pointer;
+    transition: transform 0.15s;
+}
+
+.favoritar:hover { transform: scale(1.1); }
+.favoritar svg { width: 19px; height: 19px; fill: none; stroke: var(--texto); stroke-width: 1.8; stroke-linejoin: round; }
+.favoritar[aria-pressed="true"] svg { fill: var(--vermelho); stroke: var(--vermelho); animation: pulo 0.35s; }
+
+/* ===================== CAPA GERADA (produtos sem foto) ===================== */
+/* desenhada só com CSS a partir das cores do produto (veja dados/produtos.js) */
+
+.capa {
+    --c1: #e62429;
+    --c2: #7a0f12;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 14px;
+    border-radius: 12px;
+    color: #fff;
+    background:
+        radial-gradient(circle at 1px 1px, rgba(255, 255, 255, 0.16) 1px, transparent 1.5px) 0 0 / 9px 9px,
+        linear-gradient(150deg, var(--c1), var(--c2));
+    font-family: var(--fonte-titulo);
+    text-align: left;
+    isolation: isolate;
+}
+
+.capa::before { /* raio de luz diagonal, estilo HQ */
+    content: "";
+    position: absolute; inset: -40% -10% auto auto;
+    width: 70%; height: 160%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.14), transparent);
+    transform: rotate(18deg);
+    z-index: -1;
+}
+
+.capa-selo {
+    position: absolute; top: 12px; left: 12px;
+    background: var(--vermelho); color: #fff;
+    font-weight: 800; font-size: 0.62rem; letter-spacing: 0.04em;
+    padding: 2px 6px; border-radius: 3px;
+    text-transform: uppercase;
+}
+
+/* nas janelas, as etiquetas (Novo, -15%) já ocupam os cantos: o selo sai */
+.produto .capa-selo, .galeria-principal .etiquetas ~ .capa .capa-selo { display: none; }
+
+.capa-simbolo {
+    position: absolute; right: 10px; top: 4px;
+    font-size: 4.6rem; font-weight: 800; line-height: 1;
+    opacity: 0.18;
+    letter-spacing: -0.04em;
+}
+
+.capa-titulo {
+    font-weight: 800;
+    font-size: 1.05rem;
+    line-height: 1.1;
+    text-transform: uppercase;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+}
+
+.capa-sub { font-size: 0.68rem; opacity: 0.8; text-transform: uppercase; letter-spacing: 0.1em; margin-top: 4px; }
+
+/* versão miniatura (carrinho, resumo do pedido) */
+.miniatura { border-radius: 10px; background: var(--superficie-2); overflow: hidden; display: grid; place-items: center; }
+.miniatura img { width: 100%; height: 100%; object-fit: contain; }
+.miniatura .capa { width: 100%; height: 100%; padding: 6px; border-radius: 0; justify-content: center; align-items: center; }
+.miniatura .capa-titulo, .miniatura .capa-sub, .miniatura .capa-selo { display: none; }
+.miniatura .capa-simbolo { position: static; opacity: 0.9; font-size: 1.3rem; }
+
+/* ===================== GRADE DE PRODUTOS ===================== */
+
+.grade-produtos {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 32px;
+}
+
+@media (max-width: 560px) {
+    .grade-produtos { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .grade-produtos .produto { padding: 14px; }
+    .grade-produtos .produto-img { height: 140px; }
+    .grade-produtos .produto-nome { font-size: 0.88rem; }
+    .grade-produtos .produto-comprar { padding: 10px; font-size: 0.8rem; }
+}
+
+/* ===================== CARROSSEL ===================== */
+
+.carrossel {
+    position: relative;
+    width: 100%;
+    max-width: calc(var(--largura-max) + var(--margem-tela) * 2);
+    margin: 0 auto;
+    padding: 0 var(--margem-tela);
+}
+
+.carrossel-faixa {
+    display: flex;
+    gap: 32px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    padding: 12px 4px 20px;
+}
+
+.carrossel-faixa::-webkit-scrollbar { display: none; }
+
+.carrossel-faixa .produto { flex: 0 0 260px; scroll-snap-align: start; }
+
+.carrossel-seta {
+    position: absolute; top: 50%; transform: translateY(-50%); z-index: 2;
+    width: 44px; height: 44px; border-radius: 50%;
+    border: none; cursor: pointer;
+    background: rgba(255, 255, 255, 0.95); color: var(--texto);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
+    display: grid; place-items: center;
+}
+
+.carrossel-seta:hover { background: #fff; }
+.carrossel-seta-esq { left: 14px; }
+.carrossel-seta-dir { right: 14px; }
+
+@media (max-width: 800px) {
+    .carrossel-seta { display: none; }
+    .carrossel-faixa { gap: 14px; }
+    .carrossel-faixa .produto { flex-basis: 72%; }
+}
+
+/* ===================== QUANTIDADE (– 1 +) ===================== */
+
+.quantidade {
+    display: inline-flex; align-items: center;
+    border: 1px solid var(--borda); border-radius: 999px;
+    background: #fff;
+}
+
+.quantidade button {
+    width: 34px; height: 34px; border: none; background: none;
+    font-size: 1.1rem; cursor: pointer; border-radius: 50%;
+}
+
+.quantidade button:hover:not(:disabled) { background: var(--superficie-2); }
+.quantidade button:disabled { opacity: 0.35; cursor: not-allowed; }
+.quantidade output { min-width: 28px; text-align: center; font-family: var(--fonte-titulo); font-weight: 600; font-size: 0.92rem; }
+
+.quantidade.pequena button { width: 28px; height: 28px; font-size: 0.95rem; }
+
+/* ===================== ESTRELAS ===================== */
+
+.estrelas { display: inline-flex; align-items: center; gap: 6px; font-size: 0.82rem; color: var(--texto-2); }
+.estrelas-barra {
+    --nota: 4.5;
+    position: relative; display: inline-block;
+    font-size: 1rem; letter-spacing: 2px; line-height: 1;
+    color: #d0d0d5;
+}
+.estrelas-barra::before { content: "★★★★★"; }
+.estrelas-barra::after {
+    content: "★★★★★";
+    position: absolute; left: 0; top: 0;
+    width: calc(var(--nota) / 5 * 100%);
+    overflow: hidden; color: #f5a623;
+}
+
+/* ===================== ESTADO VAZIO ===================== */
+
+.vazio {
+    text-align: center;
+    padding: 60px 20px;
+    display: grid; justify-items: center; gap: 14px;
+}
+
+.vazio .icone { width: 64px; height: 64px; stroke-width: 1.2; color: var(--texto-2); }
+.vazio h2 { font-size: 1.5rem; }
+.vazio p { color: var(--texto-2); max-width: 420px; }
+
+/* ===================== ABAS ===================== */
+
+.abas { display: flex; gap: 6px; background: var(--superficie-2); padding: 5px; border-radius: 999px; }
+
+.abas button {
+    flex: 1; border: none; background: none; cursor: pointer;
+    padding: 10px 18px; border-radius: 999px;
+    font-family: var(--fonte-titulo); font-weight: 600; font-size: 0.9rem; color: var(--texto-2);
+}
+
+.abas button[aria-selected="true"] { background: #fff; color: var(--texto); box-shadow: 0 1px 6px rgba(0, 0, 0, 0.1); }
+
+/* ===================== STATUS DE PEDIDO ===================== */
+
+.status {
+    display: inline-block;
+    padding: 3px 12px;
+    border-radius: 999px;
+    font-family: var(--fonte-titulo);
+    font-size: 0.75rem;
+    font-weight: 600;
+    background: #eaf0ff; color: #2a4bb0;
+}
+
+.status.aguardando { background: #fff4d6; color: var(--aviso); }
+.status.entregue { background: #e7f6ec; color: var(--sucesso); }
+.status.cancelado { background: #fdecec; color: var(--erro); }
+
+/* ===================== FILMES E SÉRIES NO CATÁLOGO ===================== */
+.produto-historia .produto-img { height: 300px; }
+.produto-historia .capa-simbolo { font-size: 3.4rem; }
+.produto-frase { font-size: 0.86rem; line-height: 1.45; color: var(--texto-2); margin-top: 6px; }
+.produto-saiba { margin-top: auto; padding-top: 14px; font-size: 0.86rem; font-weight: 600; }
+.produto-historia:hover .produto-saiba { text-decoration: underline; }
+
+@media (max-width: 560px) {
+    .grade-produtos .produto-historia .produto-img { height: 200px; }
+}

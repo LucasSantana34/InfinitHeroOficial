@@ -1,0 +1,60 @@
+/* =====================================================================
+   PÁGINA DO FILME/SÉRIE (filme.html) — segue a página de produto
+   (produto.css); aqui ficam só as partes próprias e as animações.
+   ===================================================================== */
+
+.filme-detalhe { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); }
+.filme-detalhe .galeria { perspective: 1000px; }
+.filme-detalhe .galeria-principal { aspect-ratio: auto; height: min(640px, 74vh); padding: 34px; transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform 0.25s ease-out; animation: filme-poster 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+.filme-detalhe .galeria-principal img { border-radius: var(--raio-p); height: 100%; min-height: 0; }
+.filme-detalhe .galeria-principal.larga { height: auto; aspect-ratio: 16 / 10; padding: 22px; }
+.filme-detalhe .galeria-principal .capa { width: auto; height: 100%; aspect-ratio: 2 / 3; max-width: 100%; }
+.filme-detalhe .galeria-principal .capa-simbolo { font-size: 5.5rem; }
+@keyframes filme-poster { from { opacity: 0; transform: translateY(50px) rotate(2deg) scale(0.95); } }
+
+.filme-detalhe .info > * { animation: filme-sobe 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+.filme-detalhe .info > :nth-child(2) { animation-delay: 0.1s; }
+.filme-detalhe .info > :nth-child(3) { animation-delay: 0.2s; }
+.filme-detalhe .info > :nth-child(4) { animation-delay: 0.3s; }
+@keyframes filme-sobe { from { opacity: 0; transform: translateY(26px); } }
+
+.filme-frase { font: 500 1.15rem/1.4 var(--fonte-titulo); color: var(--texto-2); margin-top: 8px; }
+.filme-sinopse { line-height: 1.8; }
+.filme-detalhe h2 { font-size: 0.95rem; margin-bottom: 10px; }
+.filme-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.filme-chips span { background: var(--superficie); border: 1px solid var(--borda); border-radius: 999px; padding: 6px 14px; font-size: 0.86rem; }
+
+.filme-bloco { margin-bottom: 32px; }
+.filme-bloco h2 { font-size: 1.3rem; margin-bottom: 20px; }
+.filme-capitulos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; counter-reset: cap; }
+.filme-capitulos li { counter-increment: cap; background: var(--superficie-2); border-radius: var(--raio-p); padding: 22px; }
+.filme-capitulos li::before { content: counter(cap); display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--vermelho); color: #fff; font: 700 0.9rem var(--fonte-titulo); margin-bottom: 14px; }
+.filme-capitulos strong { display: block; font-family: var(--fonte-titulo); font-weight: 600; margin-bottom: 6px; }
+.filme-capitulos p { font-size: 0.93rem; }
+
+.filme-duplo { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+.filme-duplo .so { grid-column: 1 / -1; }
+.filme-momento { background: linear-gradient(135deg, #1f3328, var(--verde-noite)); color: #fff; display: grid; align-content: center; gap: 12px; }
+.filme-momento small { font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.15em; opacity: 0.75; }
+.filme-momento p { font: 600 clamp(1.2rem, 2vw, 1.6rem)/1.4 var(--fonte-titulo); }
+
+.filme-secao { padding: 30px 0 40px; scroll-margin-top: var(--altura-topo); }
+.filme-secao > h2 { font-size: clamp(1.5rem, 3vw, 2.2rem); margin-bottom: 22px; }
+.filme-nav { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 10px 0 90px; }
+
+/* blocos que sobem ao aparecer na tela */
+.surge { opacity: 0; transform: translateY(40px); transition: opacity 0.7s, transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.surge.visivel { opacity: 1; transform: none; }
+
+@media (max-width: 800px) {
+    .filme-detalhe, .filme-duplo, .filme-capitulos { grid-template-columns: minmax(0, 1fr); }
+    .filme-detalhe { gap: 26px; }
+    .filme-detalhe .galeria { position: static; }
+    .filme-detalhe .galeria-principal { height: 420px; padding: 20px; }
+    .filme-nav .botao { white-space: normal; flex: 1 1 100%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .filme-detalhe * { animation: none !important; }
+    .surge { opacity: 1; transform: none; transition: none; }
+}

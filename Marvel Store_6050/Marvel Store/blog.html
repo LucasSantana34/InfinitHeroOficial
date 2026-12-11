@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog | Infinity Hero</title>
+    <meta name="description" content="Notícias, guias e lançamentos do universo Marvel: filmes, séries, games, HQs e brinquedos.">
+    <link rel="icon" href="assets/img/marca/icone-infinity-hero.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Inter:wght@400;500;600;700;800&amp;family=Questrial&amp;display=swap">
+    <link rel="stylesheet" href="assets/css/base.css">
+    <link rel="stylesheet" href="assets/css/layout.css">
+    <link rel="stylesheet" href="assets/css/componentes.css">
+    <link rel="stylesheet" href="assets/css/paginas/catalogo.css">
+    <link rel="stylesheet" href="assets/css/paginas/produto.css">
+    <link rel="stylesheet" href="assets/css/paginas/filme.css">
+    <link rel="stylesheet" href="assets/css/paginas/blog.css">
+</head>
+<body data-pagina="blog">
+<!-- matérias em assets/js/dados/blog.js · montagem em assets/js/paginas/blog.js -->
+
+<div id="topo"></div>
+
+<main>
+    <!-- ===== BANNER (troque a imagem em blog.css) ===== -->
+    <section class="pagina-topo so-banner b-banner">
+        <h1>Blog</h1>
+        <p>Notícias, guias e lançamentos do universo Marvel.</p>
+    </section>
+
+    <!-- ===== LISTA DE MATÉRIAS ===== -->
+    <div id="b-lista">
+        <section class="conteudo b-secao" id="materias">
+            <div class="b-cabecalho">
+                <h2>Últimas matérias</h2>
+                <p class="texto-apoio" id="b-achados" aria-live="polite"></p>
+            </div>
+            <form class="b-filtros" id="b-filtros" role="search">
+                <div class="chips" id="b-categorias" role="group" aria-label="Categoria"></div>
+                <label class="b-busca"><span class="sr-only">Buscar no blog</span><input id="b-busca" type="search" placeholder="Buscar no blog" autocomplete="off"></label>
+            </form>
+            <div class="b-grade b-mosaico" id="b-grade"></div>
+        </section>
+
+        <!-- ===== GALERIA: abas com carrossel (itens em dados/blog.js, Loja.galeria) ===== -->
+        <section class="b-midia" id="galeria" aria-labelledby="b-midia-titulo">
+            <div class="conteudo">
+                <div class="b-midia-topo">
+                    <div>
+                        <span class="b-midia-selo">Mídia</span>
+                        <h2 id="b-midia-titulo">Galeria</h2>
+                    </div>
+                    <div class="b-midia-abas" id="b-midia-abas" role="tablist" aria-label="Tipo de mídia"></div>
+                </div>
+                <!-- revistas espalhadas na mesa: cada uma abre uma aba (capas em dados/blog.js, "revista") -->
+                <div class="b-revistas" id="b-revistas"></div>
+                <div class="b-midia-palco" id="b-midia-palco">
+                    <div class="b-midia-trilho" id="b-midia-trilho" tabindex="0" aria-live="polite"></div>
+                </div>
+                <div class="b-midia-pe">
+                    <span class="b-midia-contador" id="b-midia-contador"></span>
+                    <div class="b-midia-barra"><i id="b-midia-barra"></i></div>
+                    <div class="b-midia-setas">
+                        <button type="button" class="b-midia-seta" id="b-midia-ant" aria-label="Anterior">‹</button>
+                        <button type="button" class="b-midia-seta" id="b-midia-prox" aria-label="Próximo">›</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="b-estreias" aria-labelledby="b-estreias-titulo">
+            <div class="conteudo">
+                <div class="b-cabecalho">
+                    <h2 id="b-estreias-titulo">Estreias recentes</h2>
+                    <a href="filmes.html">Ver todos os filmes</a>
+                </div>
+                <div class="b-linha" id="b-estreias"></div>
+            </div>
+        </section>
+
+        <section class="conteudo b-secao">
+            <div class="b-cabecalho">
+                <h2>Lançamentos na loja</h2>
+                <a href="catalogo.html">Ver todos os produtos</a>
+            </div>
+            <div class="grade-produtos" id="b-lancamentos"></div>
+        </section>
+    </div>
+
+    <!-- ===== MATÉRIA ABERTA (blog.html?post=...) ===== -->
+    <article class="b-materia" id="b-materia" hidden></article>
+
+    <!-- ===== JANELA DA GALERIA (imagem grande ou vídeo) ===== -->
+    <dialog class="b-lupa" id="b-lupa" aria-label="Mídia ampliada">
+        <button type="button" class="b-lupa-fechar" data-fechar aria-label="Fechar">×</button>
+        <button type="button" class="b-lupa-seta b-lupa-ant" id="b-lupa-ant" aria-label="Anterior">‹</button>
+        <div class="b-lupa-midia" id="b-lupa-midia"></div>
+        <button type="button" class="b-lupa-seta b-lupa-prox" id="b-lupa-prox" aria-label="Próximo">›</button>
+        <div class="b-lupa-pe"><span id="b-lupa-titulo"></span><a class="botao botao-principal botao-pequeno" id="b-lupa-baixar" download>Baixar</a></div>
+    </dialog>
+</main>
+
+<div id="rodape"></div>
+
+<!-- scripts comuns a todas as páginas (a ordem importa) -->
+<script src="assets/js/dados/config.js"></script>
+<script src="assets/js/dados/produtos.js"></script>
+<script src="assets/js/dados/historias.js"></script>
+<script src="assets/js/dados/personagens.js"></script>
+<script src="assets/js/dados/blog.js"></script>
+<script src="assets/js/nucleo/utils.js"></script>
+<script src="assets/js/nucleo/armazenamento.js"></script>
+<script src="assets/js/nucleo/estoque.js"></script>
+<script src="assets/js/nucleo/carrinho.js"></script>
+<script src="assets/js/nucleo/auth.js"></script>
+<script src="assets/js/nucleo/pedidos.js"></script>
+<script src="assets/js/nucleo/favoritos.js"></script>
+<script src="assets/js/nucleo/avaliacoes.js"></script>
+<script src="assets/js/componentes/produto-ui.js"></script>
+<script src="assets/js/componentes/busca.js"></script>
+<script src="assets/js/componentes/extras.js"></script>
+<script src="assets/js/componentes/layout.js"></script>
+<!-- só desta página -->
+<script src="assets/js/paginas/blog.js"></script>
+</body>
+</html>

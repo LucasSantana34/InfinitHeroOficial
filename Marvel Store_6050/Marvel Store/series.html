@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Séries | Infinity Hero</title>
+    <meta name="description" content="Explore a história de cada série da Marvel, fase por fase.">
+    <link rel="icon" href="assets/img/marca/icone-infinity-hero.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Inter:wght@400;500;600;700;800&amp;family=Questrial&amp;display=swap">
+    <link rel="stylesheet" href="assets/css/base.css">
+    <link rel="stylesheet" href="assets/css/layout.css">
+    <link rel="stylesheet" href="assets/css/componentes.css">
+    <link rel="stylesheet" href="assets/css/paginas/catalogo.css">
+    <link rel="stylesheet" href="assets/css/paginas/filmes.css">
+</head>
+<body class="pagina-filmes" data-pagina="series" data-tipo="serie" data-cenas="simples" data-grade="nao">
+<!-- textos em assets/js/dados/historias.js · animações em assets/js/paginas/filmes.js -->
+
+<div id="topo"></div>
+
+<main>
+    <!-- ===== BANNER ===== -->
+    <!-- vídeo no lugar da foto (toca sozinho, sem som, em repetição); a foto antiga era assets/img/banners/serie-loki.jpg -->
+    <section class="pagina-topo so-banner com-video" aria-label="Séries">
+        <video class="topo-video" src="assets/video/series-topo.mp4" poster="assets/video/series-topo.webp" autoplay muted loop playsinline preload="auto" disablepictureinpicture disableremoteplayback aria-hidden="true" tabindex="-1"></video>
+        <h1>Séries</h1>
+    </section>
+
+    <!-- ===== CENAS: carrossel num palco fixo; a rolagem controla (filmes.js) ===== -->
+    <div class="f-filme" id="cenas">
+        <span class="f-ancora" id="colecao-secao"></span>
+
+        <div class="f-palco" id="f-palco">
+            <div class="f-cor" id="f-cor"></div>
+
+            <!-- carrossel -->
+            <div class="f-cena f-clara" id="c-colecao">
+                <h2 class="f-titulo" data-linhas="Séries para explorar."></h2>
+                <div class="f-leque" id="f-leque" tabindex="0" role="group" aria-label="Séries: use as setas do teclado"></div>
+                <div class="f-leque-pe">
+                    <button type="button" class="f-seta" id="f-ant" aria-label="Título anterior">‹</button>
+                    <div class="f-leque-atual" id="f-leque-atual"></div>
+                    <button type="button" class="f-seta" id="f-prox" aria-label="Próximo título">›</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== FASES: blocos fixos, sem animação (montados no filmes.js) ===== -->
+    <div class="f-fases-lista" id="fases"></div>
+
+    <!-- ===== TODAS AS SÉRIES ===== -->
+    <section class="conteudo f-arquivo" id="arquivo">
+        <div class="cabecalho-secao">
+            <h2>Todas as séries</h2>
+            <button type="button" class="botao botao-escuro f-estalo" id="f-estalo"><i></i><span>Segure para estalar</span></button>
+        </div>
+        <form class="cartao f-filtros" id="f-filtros" role="search">
+            <label class="campo"><span>Buscar</span><input id="f-busca" type="search" placeholder="Série ou personagem" autocomplete="off"></label>
+            <div class="chips" id="f-fases-filtro" role="group" aria-label="Fase"></div>
+        </form>
+        <p class="texto-apoio" id="f-achados" aria-live="polite"></p>
+        <div class="grade-produtos" id="f-grade"></div>
+    </section>
+</main>
+
+<div id="rodape"></div>
+
+<!-- scripts comuns a todas as páginas (a ordem importa) -->
+<script src="assets/js/dados/config.js"></script>
+<script src="assets/js/dados/produtos.js"></script>
+<script src="assets/js/dados/historias.js"></script>
+<script src="assets/js/nucleo/utils.js"></script>
+<script src="assets/js/nucleo/armazenamento.js"></script>
+<script src="assets/js/nucleo/estoque.js"></script>
+<script src="assets/js/nucleo/carrinho.js"></script>
+<script src="assets/js/nucleo/auth.js"></script>
+<script src="assets/js/nucleo/pedidos.js"></script>
+<script src="assets/js/nucleo/favoritos.js"></script>
+<script src="assets/js/nucleo/avaliacoes.js"></script>
+<script src="assets/js/componentes/produto-ui.js"></script>
+<script src="assets/js/componentes/busca.js"></script>
+<script src="assets/js/componentes/extras.js"></script>
+<script src="assets/js/componentes/layout.js"></script>
+<!-- só desta página -->
+<script src="assets/js/paginas/filmes.js"></script>
+</body>
+</html>

@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Produtos | Infinity Hero</title>
+    <meta name="description" content="HQs, games, bonecos, Funko Pop, LEGO e acessórios do universo Marvel na Infinity Hero.">
+    <link rel="icon" href="assets/img/marca/icone-infinity-hero.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Inter:wght@400;500;600;700;800&amp;family=Questrial&amp;display=swap">
+    <link rel="stylesheet" href="assets/css/base.css">
+    <link rel="stylesheet" href="assets/css/layout.css">
+    <link rel="stylesheet" href="assets/css/componentes.css">
+    <link rel="stylesheet" href="assets/css/paginas/catalogo.css">
+</head>
+<body data-pagina="catalogo">
+<!-- uma página só para todas as categorias: catalogo.html?categoria=hq, ?categoria=games, ?busca=aranha... -->
+
+<div id="topo"></div>
+
+<main>
+    <section class="pagina-topo" id="catalogo-topo">
+        <h1 id="catalogo-titulo">Todos os produtos</h1>
+        <p id="catalogo-descricao">HQs, games e brinquedos.</p>
+    </section>
+
+    <section class="conteudo catalogo">
+        <aside class="filtros" id="filtros" aria-label="Filtros">
+            <div class="filtros-topo">
+                <h2>Filtros</h2>
+                <button class="botao-texto" type="button" id="limpar-filtros">Limpar</button>
+            </div>
+
+            <form id="form-filtros">
+                <label class="campo">
+                    <span>Buscar</span>
+                    <input type="search" name="busca" placeholder="Nome ou título">
+                </label>
+
+                <fieldset>
+                    <legend>Categoria</legend>
+                    <div class="chips" id="chips-categoria"></div>
+                </fieldset>
+
+                <fieldset id="filtro-tipo" hidden>
+                    <legend>Tipo</legend>
+                    <div class="chips" id="chips-tipo"></div>
+                </fieldset>
+
+                <fieldset data-so-produtos>
+                    <legend>Preço</legend>
+                    <label class="opcao"><input type="radio" name="preco" value="" checked> Todos os preços</label>
+                    <label class="opcao"><input type="radio" name="preco" value="0-100"> Até R$ 100</label>
+                    <label class="opcao"><input type="radio" name="preco" value="100-250"> R$ 100 a R$ 250</label>
+                    <label class="opcao"><input type="radio" name="preco" value="250-"> Acima de R$ 250</label>
+                </fieldset>
+
+                <fieldset data-so-produtos>
+                    <legend>Outros</legend>
+                    <label class="opcao"><input type="checkbox" name="promocao" value="1"> Em promoção</label>
+                    <label class="opcao"><input type="checkbox" name="disponivel" value="1"> Só disponíveis</label>
+                </fieldset>
+            </form>
+        </aside>
+
+        <div class="resultados">
+            <div class="barra-resultados">
+                <button class="botao botao-contorno botao-pequeno" type="button" id="abrir-filtros">Filtros</button>
+                <p id="total-resultados" aria-live="polite"></p>
+                <label class="ordenar">
+                    <span>Ordenar por</span>
+                    <select id="ordem">
+                        <option value="relevancia">Relevância</option>
+                        <option value="novidades">Novidades</option>
+                        <option value="menor-preco">Menor preço</option>
+                        <option value="maior-preco">Maior preço</option>
+                        <option value="avaliacao">Mais bem avaliados</option>
+                        <option value="nome">Nome (A-Z)</option>
+                    </select>
+                </label>
+            </div>
+            <div class="grade-produtos" id="grade"></div>
+        </div>
+    </section>
+</main>
+
+<div id="rodape"></div>
+
+<!-- scripts comuns a todas as páginas (a ordem importa) -->
+<script src="assets/js/dados/config.js"></script>
+<script src="assets/js/dados/produtos.js"></script>
+<script src="assets/js/dados/historias.js"></script>
+<script src="assets/js/dados/vitrine.js"></script>
+<script src="assets/js/nucleo/utils.js"></script>
+<script src="assets/js/nucleo/armazenamento.js"></script>
+<script src="assets/js/nucleo/estoque.js"></script>
+<script src="assets/js/nucleo/carrinho.js"></script>
+<script src="assets/js/nucleo/auth.js"></script>
+<script src="assets/js/nucleo/pedidos.js"></script>
+<script src="assets/js/nucleo/favoritos.js"></script>
+<script src="assets/js/nucleo/avaliacoes.js"></script>
+<script src="assets/js/componentes/produto-ui.js"></script>
+<script src="assets/js/componentes/busca.js"></script>
+<script src="assets/js/componentes/extras.js"></script>
+<script src="assets/js/componentes/layout.js"></script>
+<script src="assets/js/paginas/catalogo.js"></script>
+</body>
+</html>

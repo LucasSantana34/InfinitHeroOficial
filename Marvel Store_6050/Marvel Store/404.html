@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Página não encontrada | Infinity Hero</title>
+    <meta name="description" content="Página não encontrada. Volte para a Infinity Hero e confira HQs, games e brinquedos Marvel.">
+    <meta name="robots" content="noindex">
+    <link rel="icon" href="assets/img/marca/icone-infinity-hero.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Inter:wght@400;500;600;700;800&amp;family=Questrial&amp;display=swap">
+    <link rel="stylesheet" href="assets/css/base.css">
+    <link rel="stylesheet" href="assets/css/layout.css">
+    <link rel="stylesheet" href="assets/css/componentes.css">
+    <link rel="stylesheet" href="assets/css/paginas/ajuda.css">
+</head>
+<body class="topo-solido" data-pagina="404">
+<!-- servidores como GitHub Pages e Netlify mostram este arquivo quando o link não existe -->
+
+<div id="topo"></div>
+
+<main class="pagina-404">
+    <p class="codigo-404" aria-hidden="true">404</p>
+    <h1>Essa página sumiu no estalo</h1>
+    <p>O link pode estar errado ou a página mudou de lugar. Que tal buscar o que você procurava?</p>
+    <form action="catalogo.html" role="search">
+        <label class="sr-only" for="busca-404">Buscar produtos</label>
+        <input id="busca-404" name="busca" type="search" placeholder="Buscar produtos">
+        <button class="botao botao-escuro" type="submit">Buscar</button>
+    </form>
+    <div class="botoes-404">
+        <a class='botao botao-principal' href='index.html'>Ir para a página inicial</a>
+        <a class='botao botao-contorno' href='ajuda.html'>Central de ajuda</a>
+    </div>
+    <div class="carrossel" id="sugestoes-404"></div>
+</main>
+
+<div id="rodape"></div>
+
+<!-- scripts comuns a todas as páginas (a ordem importa) -->
+<script src="assets/js/dados/config.js"></script>
+<script src="assets/js/dados/produtos.js"></script>
+<script src="assets/js/dados/historias.js"></script>
+<script src="assets/js/nucleo/utils.js"></script>
+<script src="assets/js/nucleo/armazenamento.js"></script>
+<script src="assets/js/nucleo/estoque.js"></script>
+<script src="assets/js/nucleo/carrinho.js"></script>
+<script src="assets/js/nucleo/auth.js"></script>
+<script src="assets/js/nucleo/pedidos.js"></script>
+<script src="assets/js/nucleo/favoritos.js"></script>
+<script src="assets/js/nucleo/avaliacoes.js"></script>
+<script src="assets/js/componentes/produto-ui.js"></script>
+<script src="assets/js/componentes/busca.js"></script>
+<script src="assets/js/componentes/extras.js"></script>
+<script src="assets/js/componentes/layout.js"></script>
+<script src="assets/js/componentes/carrossel.js"></script>
+<script>
+    /* sugestões: os mais vendidos com estoque */
+    Loja.carrossel.montar(
+        document.getElementById("sugestoes-404"),
+        Loja.produtos.filter((p) => p.estoque > 0).sort((a, b) => b.avaliacoes - a.avaliacoes).slice(0, 8),
+        { automatico: false }
+    );
+</script>
+</body>
+</html>

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personagens | Infinity Hero</title>
+    <meta name="description" content="Conheça os personagens da Marvel que aparecem nos filmes e séries, com um resumo de cada um.">
+    <link rel="icon" href="assets/img/marca/icone-infinity-hero.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Inter:wght@400;500;600;700;800&amp;family=Questrial&amp;display=swap">
+    <link rel="stylesheet" href="assets/css/base.css">
+    <link rel="stylesheet" href="assets/css/layout.css">
+    <link rel="stylesheet" href="assets/css/componentes.css">
+    <link rel="stylesheet" href="assets/css/paginas/catalogo.css">
+    <link rel="stylesheet" href="assets/css/paginas/personagens.css">
+</head>
+<body data-pagina="personagens">
+<!-- textos em assets/js/dados/personagens.js · montagem em assets/js/paginas/personagens.js -->
+
+<div id="topo"></div>
+
+<main>
+    <!-- ===== BANNER: vídeo (toca sozinho, sem som, em repetição). Sem o vídeo, aparece o mural de pôsteres ===== -->
+    <section class="pagina-topo so-banner p-mural com-video" id="p-mural">
+        <video class="topo-video" src="assets/video/personagens-topo.mp4" poster="assets/video/personagens-topo.webp" autoplay muted loop playsinline preload="auto" disablepictureinpicture disableremoteplayback aria-hidden="true" tabindex="-1"></video>
+        <h1>Personagens</h1>
+        <p>Os heróis e vilões da Marvel nos filmes e séries.</p>
+    </section>
+
+    <!-- ===== DESTAQUE: um personagem por vez, trocando sozinho ===== -->
+    <section class="p-destaque" id="p-destaque" aria-label="Personagem em destaque">
+        <div class="conteudo p-destaque-dentro">
+            <div class="p-destaque-texto" id="p-destaque-texto" aria-live="polite"></div>
+            <div class="p-destaque-posteres" id="p-destaque-posteres" aria-hidden="true"></div>
+        </div>
+        <div class="conteudo p-destaque-pe">
+            <div class="p-pontos" id="p-pontos" role="group" aria-label="Escolher destaque"></div>
+            <div class="p-destaque-setas">
+                <button type="button" class="p-seta" id="p-dest-ant" aria-label="Destaque anterior">‹</button>
+                <button type="button" class="p-seta" id="p-dest-prox" aria-label="Próximo destaque">›</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== NÚMEROS ===== -->
+    <section class="conteudo p-numeros" id="p-numeros" aria-label="O universo em números"></section>
+
+    <!-- ===== LISTA ===== -->
+    <section class="conteudo p-lista" id="lista">
+        <div class="cabecalho-secao">
+            <h2>Quem é quem</h2>
+            <p class="texto-apoio" id="p-achados" aria-live="polite"></p>
+        </div>
+        <form class="cartao p-filtros" id="p-filtros" role="search">
+            <div class="p-filtros-linha">
+                <label class="campo p-campo-busca"><span>Buscar</span><input id="p-busca" type="search" placeholder="Nome, codinome ou filme" autocomplete="off"></label>
+                <label class="campo p-campo-ordem"><span>Ordem</span>
+                    <select id="p-ordem">
+                        <option value="grupos">Por grupo</option>
+                        <option value="az">De A a Z</option>
+                        <option value="aparicoes">Mais aparições</option>
+                        <option value="estreia">Data de estreia</option>
+                    </select>
+                </label>
+            </div>
+            <div class="chips" id="p-grupos" role="group" aria-label="Grupo"></div>
+        </form>
+        <div id="p-resultado"></div>
+    </section>
+</main>
+
+<!-- ===== FICHA DO PERSONAGEM (abre ao clicar num cartão) ===== -->
+<dialog class="p-ficha" id="p-ficha" aria-labelledby="p-ficha-nome">
+    <div class="p-ficha-caixa" id="p-ficha-caixa"></div>
+</dialog>
+
+<div id="rodape"></div>
+
+<!-- scripts comuns a todas as páginas (a ordem importa) -->
+<script src="assets/js/dados/config.js"></script>
+<script src="assets/js/dados/produtos.js"></script>
+<script src="assets/js/dados/historias.js"></script>
+<script src="assets/js/dados/personagens.js"></script>
+<script src="assets/js/nucleo/utils.js"></script>
+<script src="assets/js/nucleo/armazenamento.js"></script>
+<script src="assets/js/nucleo/estoque.js"></script>
+<script src="assets/js/nucleo/carrinho.js"></script>
+<script src="assets/js/nucleo/auth.js"></script>
+<script src="assets/js/nucleo/pedidos.js"></script>
+<script src="assets/js/nucleo/favoritos.js"></script>
+<script src="assets/js/nucleo/avaliacoes.js"></script>
+<script src="assets/js/componentes/produto-ui.js"></script>
+<script src="assets/js/componentes/busca.js"></script>
+<script src="assets/js/componentes/extras.js"></script>
+<script src="assets/js/componentes/layout.js"></script>
+<!-- só desta página -->
+<script src="assets/js/paginas/personagens.js"></script>
+</body>
+</html>

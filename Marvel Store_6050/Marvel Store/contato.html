@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contato | Infinity Hero</title>
+    <meta name="description" content="Fale com a Infinity Hero: envie sua mensagem ou tire dúvidas sobre pedidos, entregas e trocas.">
+    <link rel="icon" href="assets/img/marca/icone-infinity-hero.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Inter:wght@400;500;600;700;800&amp;family=Questrial&amp;display=swap">
+    <link rel="stylesheet" href="assets/css/base.css">
+    <link rel="stylesheet" href="assets/css/layout.css">
+    <link rel="stylesheet" href="assets/css/componentes.css">
+    <link rel="stylesheet" href="assets/css/paginas/contato.css">
+</head>
+<body data-pagina="contato">
+
+<div id="topo"></div>
+
+<main>
+    <!-- vídeo no lugar da foto (toca sozinho, sem som, em repetição); a foto antiga era assets/img/banners/xmen97.jpg -->
+    <section class="pagina-topo so-banner com-video">
+        <video class="topo-video" src="assets/video/contato-topo.mp4" poster="assets/video/contato-topo.webp" autoplay muted loop playsinline preload="auto" disablepictureinpicture disableremoteplayback aria-hidden="true" tabindex="-1"></video>
+        <h1>Contato</h1>
+        <p>Fale com a gente: respondemos em até 2 dias úteis.</p>
+    </section>
+
+    <section class="conteudo contato-grade">
+        <form class="cartao contato-form" id="form-contato" novalidate>
+            <!-- herói que "atende": troca conforme o assunto e leva a mensagem ao enviar (contato.js) -->
+            <div class="atendente" id="atendente" aria-hidden="true">
+                <p class="atendente-fala" id="atendente-fala">Oi! Em que posso ajudar?</p>
+                <img class="atendente-img" id="atendente-img" src="assets/img/herois/homem-aranha.webp" alt="">
+            </div>
+            <h2>Envie uma mensagem</h2>
+            <div class="grade-campos">
+                <label class="campo c-3"><span>Nome</span><input name="nome" autocomplete="name" required></label>
+                <label class="campo c-3"><span>E-mail</span><input type="email" name="email" autocomplete="email" required></label>
+                <label class="campo c-3"><span>Assunto</span>
+                    <select name="assunto" required>
+                        <option value="">Escolha</option>
+                        <option>Dúvida sobre produto</option>
+                        <option>Meu pedido</option>
+                        <option>Troca ou devolução</option>
+                        <option>Outro assunto</option>
+                    </select>
+                </label>
+                <label class="campo c-3"><span>Número do pedido <small class="texto-apoio">(opcional)</small></span><input name="pedido" placeholder="IH..."></label>
+                <label class="campo c-6"><span>Mensagem</span><textarea name="mensagem" rows="6" required></textarea></label>
+            </div>
+            <button type="submit" class="botao botao-escuro">Enviar mensagem</button>
+        </form>
+
+        <aside class="contato-info">
+            <div class="cartao">
+                <h2>Atendimento</h2>
+                <ul>
+                    <li><strong>E-mail</strong> <span data-config="email"></span></li>
+                    <li><strong>Telefone</strong> <span data-config="telefone"></span></li>
+                    <li><strong>Horário</strong> <span data-config="horario"></span></li>
+                    <li><strong>Loja física</strong> <span data-config="endereco"></span></li>
+                </ul>
+            </div>
+            <div class="cartao">
+                <h2>Perguntas frequentes</h2>
+                <details><summary>Qual o prazo de entrega?</summary><p>Depende do CEP: calcule na página do produto ou no carrinho. SEDEX chega em 1 a 4 dias úteis.</p></details>
+                <details><summary>Posso trocar um produto?</summary><p>Sim, em até 7 dias depois de receber, com a embalagem original.</p></details>
+                <details><summary>Quais as formas de pagamento?</summary><p>Cartão de crédito em até 3x sem juros, Pix com 5% de desconto e boleto.</p></details>
+                <details><summary>Esta loja é real?</summary><p>Não: é um projeto educacional. As compras são de demonstração e nada é cobrado.</p></details>
+            </div>
+        </aside>
+    </section>
+</main>
+
+<div id="rodape"></div>
+
+<!-- scripts comuns a todas as páginas (a ordem importa) -->
+<script src="assets/js/dados/config.js"></script>
+<script src="assets/js/dados/produtos.js"></script>
+<script src="assets/js/dados/historias.js"></script>
+<script src="assets/js/nucleo/utils.js"></script>
+<script src="assets/js/nucleo/armazenamento.js"></script>
+<script src="assets/js/nucleo/estoque.js"></script>
+<script src="assets/js/nucleo/carrinho.js"></script>
+<script src="assets/js/nucleo/auth.js"></script>
+<script src="assets/js/nucleo/pedidos.js"></script>
+<script src="assets/js/nucleo/favoritos.js"></script>
+<script src="assets/js/nucleo/avaliacoes.js"></script>
+<script src="assets/js/componentes/produto-ui.js"></script>
+<script src="assets/js/componentes/busca.js"></script>
+<script src="assets/js/componentes/extras.js"></script>
+<script src="assets/js/componentes/layout.js"></script>
+<script src="assets/js/paginas/contato.js"></script>
+</body>
+</html>

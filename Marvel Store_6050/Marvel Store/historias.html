@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Histórias | Infinity Hero</title>
+    <meta name="description" content="A história de cada filme e série da Marvel, contada fase por fase, com os produtos de cada aventura.">
+    <link rel="icon" href="assets/img/marca/icone-infinity-hero.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Inter:wght@400;500;600;700;800&amp;family=Questrial&amp;display=swap">
+    <link rel="stylesheet" href="assets/css/base.css">
+    <link rel="stylesheet" href="assets/css/layout.css">
+    <link rel="stylesheet" href="assets/css/componentes.css">
+    <link rel="stylesheet" href="assets/css/paginas/historias.css">
+</head>
+<body class="topo-solido pagina-historias" data-pagina="historias">
+<!-- textos em assets/js/dados/historias.js · animações em assets/js/paginas/historias.js -->
+
+<div id="topo"></div>
+
+<main>
+    <!-- ===== 1. ABERTURA: pôsteres voando em 3D enquanto a página rola ===== -->
+    <section class="h-intro" id="h-intro" aria-label="Abertura">
+        <div class="h-palco">
+            <div class="h-voo" id="h-voo" aria-hidden="true"></div>
+
+            <div class="h-centro">
+                <div class="h-arco-logo" aria-hidden="true"><span></span></div>
+                <h1 class="h-titulo" id="h-titulo" aria-label="Cada herói tem uma história.">Cada herói tem uma <em>história.</em></h1>
+                <p class="h-sub">Mais de 50 filmes e séries, contados do começo ao fim.</p>
+                <form class="h-busca" id="h-busca" role="search">
+                    <label class="sr-only" for="h-busca-campo">Buscar um filme ou série</label>
+                    <input id="h-busca-campo" placeholder="Qual história você quer reviver? Ex.: Ultimato, Wakanda, X-Men..." autocomplete="off">
+                    <button type="submit" aria-label="Buscar">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+                    </button>
+                </form>
+            </div>
+
+            <p class="h-rolar" aria-hidden="true">Role para descobrir</p>
+        </div>
+    </section>
+
+    <!-- ===== 2. ESCOLHA: arcos com cada filme e série ===== -->
+    <section class="h-escolha" id="historias">
+        <h2 class="h-grande h-letras">Qual história você quer reviver?</h2>
+        <div class="h-abas" role="tablist" aria-label="Tipo">
+            <button role="tab" aria-selected="true" data-tipo="">Todas</button>
+            <button role="tab" aria-selected="false" data-tipo="filme">Filmes</button>
+            <button role="tab" aria-selected="false" data-tipo="serie">Séries</button>
+        </div>
+        <div class="h-fases" id="h-fases" aria-label="Fases"></div>
+
+        <div class="h-trilho-caixa">
+            <button class="h-seta esq" type="button" aria-label="Voltar">‹</button>
+            <div class="h-trilho" id="h-trilho" tabindex="0" aria-label="Filmes e séries"></div>
+            <button class="h-seta dir" type="button" aria-label="Avançar">›</button>
+        </div>
+        <p class="h-vazio" id="h-vazio" hidden>Nenhuma história encontrada. <button class="botao-texto" type="button" id="h-limpar">Ver todas</button></p>
+    </section>
+
+    <!-- ===== 3. A SAGA DO INFINITO: lista que acompanha a rolagem ===== -->
+    <section class="h-saga" id="h-saga">
+        <div class="h-saga-texto">
+            <p class="h-olho">A Saga do Infinito</p>
+            <h2 class="h-grande">Onze anos de história<br>em quatro atos</h2>
+            <p class="h-saga-sub">De uma caverna no Afeganistão até o estalo mais famoso do cinema.</p>
+            <ol class="h-atos" id="h-atos"></ol>
+        </div>
+        <div class="h-saga-visual">
+            <div class="h-saga-fixo" id="h-saga-visual"></div>
+        </div>
+    </section>
+
+    <!-- ===== 4. FRASE QUE ESCURECE PALAVRA POR PALAVRA ===== -->
+    <section class="h-revela">
+        <p id="h-revela-texto">Heróis que perderam tudo, vilões que acreditavam estar certos, famílias que nasceram no meio do caos. Toda história da Marvel começa com uma pergunta simples: o que você faria com grandes poderes?</p>
+    </section>
+
+    <!-- ===== 5. FINAL: palavra que troca dentro da pílula ===== -->
+    <section class="h-final">
+        <p class="h-grande">Na Infinity Hero você revive <span class="h-pilula" id="h-pilula"><span>Ultimato</span></span></p>
+        <div class="h-final-botoes">
+            <a class="botao botao-principal" href="filmes.html">Ver filmes e séries</a>
+            <a class="botao botao-contorno" href="catalogo.html?categoria=brinquedos&amp;tipo=funko">Funko Pop dos filmes</a>
+        </div>
+    </section>
+</main>
+
+<!-- ===== LEITOR: a história completa abre por cima da página ===== -->
+<div class="leitor" id="leitor" role="dialog" aria-modal="true" aria-labelledby="leitor-titulo" hidden>
+    <div class="leitor-conteudo" id="leitor-conteudo"></div>
+</div>
+
+<div id="rodape"></div>
+
+<!-- scripts comuns a todas as páginas (a ordem importa) -->
+<script src="assets/js/dados/config.js"></script>
+<script src="assets/js/dados/produtos.js"></script>
+<script src="assets/js/dados/historias.js"></script>
+<script src="assets/js/nucleo/utils.js"></script>
+<script src="assets/js/nucleo/armazenamento.js"></script>
+<script src="assets/js/nucleo/estoque.js"></script>
+<script src="assets/js/nucleo/carrinho.js"></script>
+<script src="assets/js/nucleo/auth.js"></script>
+<script src="assets/js/nucleo/pedidos.js"></script>
+<script src="assets/js/nucleo/favoritos.js"></script>
+<script src="assets/js/nucleo/avaliacoes.js"></script>
+<script src="assets/js/componentes/produto-ui.js"></script>
+<script src="assets/js/componentes/busca.js"></script>
+<script src="assets/js/componentes/extras.js"></script>
+<script src="assets/js/componentes/layout.js"></script>
+<!-- só desta página -->
+<script src="assets/js/paginas/historias.js"></script>
+</body>
+</html>

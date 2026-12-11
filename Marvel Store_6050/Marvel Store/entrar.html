@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Entrar ou cadastrar | Infinity Hero</title>
+    <meta name="description" content="Entre ou crie sua conta na Infinity Hero para acompanhar pedidos e comprar mais rápido.">
+    <link rel="icon" href="assets/img/marca/icone-infinity-hero.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Inter:wght@400;500;600;700;800&amp;family=Questrial&amp;display=swap">
+    <link rel="stylesheet" href="assets/css/base.css">
+    <link rel="stylesheet" href="assets/css/layout.css">
+    <link rel="stylesheet" href="assets/css/componentes.css">
+    <link rel="stylesheet" href="assets/css/paginas/conta.css">
+</head>
+<body class="topo-solido" data-pagina="entrar">
+
+<div id="topo"></div>
+
+<main class="pagina-entrar">
+    <div class="entrar-imagem" aria-hidden="true">
+        <div>
+            <p class="entrar-chamada">Sua conta Infinity Hero</p>
+            <ul>
+                <li>Acompanhe seus pedidos</li>
+                <li>Endereço salvo para comprar mais rápido</li>
+                <li>Cupons exclusivos para clientes</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="entrar-caixa">
+        <div class="abas" role="tablist" aria-label="Entrar ou criar conta">
+            <button role="tab" id="aba-entrar" aria-controls="painel-entrar" aria-selected="true">Entrar</button>
+            <button role="tab" id="aba-cadastro" aria-controls="painel-cadastro" aria-selected="false">Criar conta</button>
+        </div>
+
+        <!-- ===== LOGIN ===== -->
+        <section id="painel-entrar" role="tabpanel" aria-labelledby="aba-entrar">
+            <h1>Bem-vindo de volta</h1>
+            <p class="texto-apoio">Entre com seu e-mail e senha.</p>
+
+            <form id="form-entrar" class="form-conta" novalidate>
+                <label class="campo">
+                    <span>E-mail</span>
+                    <input type="email" name="email" autocomplete="email" required>
+                </label>
+                <label class="campo">
+                    <span>Senha</span>
+                    <input type="password" name="senha" autocomplete="current-password" required>
+                </label>
+                <button class="botao-texto esqueci" type="button" id="esqueci">Esqueci minha senha</button>
+                <p class="caixa-aviso erro" id="erro-entrar" hidden></p>
+                <button class="botao botao-principal botao-largo" type="submit">Entrar</button>
+            </form>
+
+            <a class='botao botao-contorno botao-largo' hidden href='checkout.html' id='continuar-visitante'>Continuar sem conta (comprar como visitante)</a>
+
+        </section>
+
+        <!-- ===== ESQUECI MINHA SENHA ===== -->
+        <section id="painel-recuperar" hidden>
+            <h1>Recuperar senha</h1>
+            <p class="texto-apoio">Enviamos um código de 6 números para o seu e-mail.</p>
+
+            <form id="form-codigo" class="form-conta" novalidate>
+                <label class="campo">
+                    <span>E-mail da conta</span>
+                    <input type="email" name="email" autocomplete="email" required>
+                </label>
+                <button class="botao botao-escuro botao-largo" type="submit">Enviar código</button>
+            </form>
+
+            <form id="form-nova-senha" class="form-conta" novalidate hidden>
+                <p class="caixa-aviso info" id="codigo-demo"></p>
+                <label class="campo">
+                    <span>Código recebido</span>
+                    <input name="codigo" inputmode="numeric" maxlength="6" autocomplete="one-time-code" required>
+                </label>
+                <div class="grade-campos">
+                    <label class="campo c-3"><span>Nova senha</span><input type="password" name="senha" autocomplete="new-password" required></label>
+                    <label class="campo c-3"><span>Confirmar</span><input type="password" name="confirmar" autocomplete="new-password" required></label>
+                </div>
+                <button class="botao botao-principal botao-largo" type="submit">Salvar nova senha e entrar</button>
+            </form>
+
+            <button class="botao-texto" type="button" id="voltar-login">← Voltar para o login</button>
+        </section>
+
+        <!-- ===== CADASTRO ===== -->
+        <section id="painel-cadastro" role="tabpanel" aria-labelledby="aba-cadastro" hidden>
+            <h1>Crie sua conta</h1>
+            <p class="texto-apoio">Leva menos de um minuto.</p>
+
+            <form id="form-cadastro" class="form-conta" novalidate>
+                <label class="campo">
+                    <span>Nome completo</span>
+                    <input name="nome" autocomplete="name" required>
+                </label>
+                <label class="campo">
+                    <span>E-mail</span>
+                    <input type="email" name="email" autocomplete="email" required>
+                </label>
+                <div class="grade-campos">
+                    <label class="campo c-3">
+                        <span>CPF</span>
+                        <input name="cpf" data-mascara="cpf" inputmode="numeric" placeholder="000.000.000-00" required>
+                    </label>
+                    <label class="campo c-3">
+                        <span>Celular</span>
+                        <input name="telefone" data-mascara="telefone" inputmode="tel" autocomplete="tel" placeholder="(00) 00000-0000" required>
+                    </label>
+                    <label class="campo c-3">
+                        <span>Senha</span>
+                        <input type="password" name="senha" autocomplete="new-password" minlength="6" required>
+                    </label>
+                    <label class="campo c-3">
+                        <span>Confirmar senha</span>
+                        <input type="password" name="confirmar" autocomplete="new-password" required>
+                    </label>
+                </div>
+                <div class="forca-senha" aria-hidden="true"><span></span></div>
+                <label class="opcao-check">
+                    <input type="checkbox" name="termos" required>
+                    <span>Li e aceito os <a href='ajuda.html#termos' target='_blank'>termos de uso</a> e a <a href='ajuda.html#privacidade' target='_blank'>política de privacidade</a>.</span>
+                </label>
+                <label class="opcao-check">
+                    <input type="checkbox" name="novidades">
+                    <span>Quero receber novidades e cupons por e-mail.</span>
+                </label>
+                <button class="botao botao-principal botao-largo" type="submit">Criar conta</button>
+                <p class="texto-apoio" style="font-size:0.8rem">Os dados ficam salvos só neste navegador. Não use uma senha real.</p>
+            </form>
+        </section>
+    </div>
+</main>
+
+<div id="rodape"></div>
+
+<!-- scripts comuns a todas as páginas (a ordem importa) -->
+<script src="assets/js/dados/config.js"></script>
+<script src="assets/js/dados/produtos.js"></script>
+<script src="assets/js/dados/historias.js"></script>
+<script src="assets/js/nucleo/utils.js"></script>
+<script src="assets/js/nucleo/armazenamento.js"></script>
+<script src="assets/js/nucleo/estoque.js"></script>
+<script src="assets/js/nucleo/carrinho.js"></script>
+<script src="assets/js/nucleo/auth.js"></script>
+<script src="assets/js/nucleo/pedidos.js"></script>
+<script src="assets/js/nucleo/favoritos.js"></script>
+<script src="assets/js/nucleo/avaliacoes.js"></script>
+<script src="assets/js/componentes/produto-ui.js"></script>
+<script src="assets/js/componentes/busca.js"></script>
+<script src="assets/js/componentes/extras.js"></script>
+<script src="assets/js/componentes/layout.js"></script>
+<script src="assets/js/paginas/entrar.js"></script>
+</body>
+</html>

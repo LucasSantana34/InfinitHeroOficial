@@ -1,0 +1,48 @@
+/* =====================================================================
+   CENTRAL DE AJUDA (ajuda.html) e PÁGINA 404 (404.html)
+   ===================================================================== */
+
+.pagina-ajuda { padding-bottom: 100px; }
+.titulo-pagina { font-size: clamp(1.8rem, 3.6vw, 2.6rem); margin: 44px 0 28px; }
+
+.ajuda-grade { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 28px; align-items: start; }
+
+.ajuda-menu { padding: 10px; display: grid; gap: 2px; position: sticky; top: calc(var(--altura-topo) + 20px); }
+.ajuda-menu a { padding: 11px 16px; border-radius: 12px; text-decoration: none; font-family: var(--fonte-titulo); font-weight: 500; font-size: 0.9rem; }
+.ajuda-menu a:hover { background: var(--superficie-2); }
+.ajuda-menu a[aria-current="true"] { background: var(--texto); color: #fff; }
+
+.ajuda-textos { display: grid; gap: 20px; }
+.ajuda-textos section { scroll-margin-top: calc(var(--altura-topo) + 20px); line-height: 1.75; }
+.ajuda-textos h2 { font-size: 1.35rem; margin-bottom: 12px; }
+.ajuda-textos h3 { font-size: 1rem; margin: 18px 0 6px; }
+.ajuda-textos p + p, .ajuda-textos p + ul, .ajuda-textos ul + p, .ajuda-textos ol + p { margin-top: 12px; }
+.ajuda-textos ul { list-style: disc; padding-left: 22px; }
+.ajuda-textos .dados-loja { list-style: none; padding: 0; margin-top: 12px; }
+.ajuda-textos .caixa-aviso { margin-top: 14px; display: block; }
+
+.passos { counter-reset: passo; display: grid; gap: 12px; }
+.passos li { counter-increment: passo; display: grid; grid-template-columns: 30px 1fr; gap: 12px; }
+.passos li::before {
+    content: counter(passo);
+    width: 28px; height: 28px; border-radius: 50%;
+    background: var(--superficie-2); display: grid; place-items: center;
+    font-family: var(--fonte-titulo); font-weight: 700; font-size: 0.8rem;
+}
+
+@media (max-width: 800px) {
+    .ajuda-grade { grid-template-columns: 1fr; }
+    .ajuda-menu { position: static; display: flex; overflow-x: auto; }
+    .ajuda-menu a { white-space: nowrap; }
+}
+
+/* ===================== 404 ===================== */
+.pagina-404 { padding: 60px var(--margem-tela) 100px; text-align: center; display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; gap: 14px; }
+.pagina-404 .carrossel { width: 100%; padding: 0; }
+.codigo-404 { font-family: var(--fonte-titulo); font-size: clamp(5rem, 16vw, 9rem); font-weight: 800; line-height: 1; color: var(--vermelho); letter-spacing: -0.04em; }
+.pagina-404 h1 { font-size: clamp(1.6rem, 3vw, 2.2rem); }
+.pagina-404 p { color: var(--texto-2); max-width: 460px; }
+.pagina-404 form { display: flex; gap: 8px; width: min(440px, 100%); margin-top: 6px; }
+.pagina-404 form input { flex: 1; min-width: 0; font: inherit; padding: 12px 18px; border: 1px solid var(--borda); border-radius: 999px; }
+.botoes-404 { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+.pagina-404 .carrossel { margin-top: 30px; text-align: left; }

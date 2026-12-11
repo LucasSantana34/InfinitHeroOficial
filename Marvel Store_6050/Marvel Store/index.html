@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Infinity Hero | HQs, games e brinquedos</title>
+    <meta name="description" content="Loja de demonstração com HQs, games e brinquedos Marvel.">
+    <link rel="icon" href="assets/img/marca/icone-infinity-hero.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Inter:wght@400;500;600;700;800&amp;family=Questrial&amp;display=swap">
+    <link rel="stylesheet" href="assets/css/base.css">
+    <link rel="stylesheet" href="assets/css/layout.css">
+    <link rel="stylesheet" href="assets/css/componentes.css">
+    <link rel="stylesheet" href="assets/css/paginas/home.css">
+</head>
+<body data-pagina="inicio">
+
+<div id="topo"></div> <!-- o topo e o menu são criados pelo layout.js -->
+
+<main>
+    <!-- ===== ABERTURA ===== -->
+    <section class="hero" id="inicio">
+        <!-- vídeo de fundo da abertura (toca sozinho, sem som, em repetição); a imagem antiga era assets/img/banners/hero.avif -->
+        <video class="hero-video" src="assets/video/inicio-topo.mp4" poster="assets/video/inicio-topo.webp" autoplay muted loop playsinline preload="auto" disablepictureinpicture disableremoteplayback aria-hidden="true" tabindex="-1"></video>
+        <div class="hero-texto">
+            <h1>Está preparado para esse <span>encontro?</span></h1>
+        </div>
+        <a href="#avisos" class="rolar">Role para descobrir</a>
+    </section>
+
+    <!-- ===== AVISOS ===== -->
+    <section class="avisos" id="avisos">
+        <div class="aviso">
+            <svg class="aviso-icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h11v10H3zM14 9h4l3 3v4h-7z"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg>
+            <div>
+                <h3 class="aviso-titulo">Frete grátis</h3>
+                <p class="aviso-texto">A partir de R$ 200,00</p>
+            </div>
+        </div>
+        <div class="aviso">
+            <svg class="aviso-icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h16a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM3 7l13-3v3M16 13.5h2"/></svg>
+            <div>
+                <h3 class="aviso-titulo">Parcele suas compras</h3>
+                <p class="aviso-texto">Em até 3 vezes sem juros</p>
+            </div>
+        </div>
+        <div class="aviso">
+            <svg class="aviso-icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.2-8 9-4.6-.8-8-4.5-8-9V6zM8.5 12l2.5 2.5 4.5-5"/></svg>
+            <div>
+                <h3 class="aviso-titulo">Compra segura</h3>
+                <p class="aviso-texto">Loja com SSL e proteção de dados</p>
+            </div>
+        </div>
+        <a class='aviso' href='catalogo.html?busca=kit'>
+            <svg class="aviso-icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 5L5 19"/><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/></svg>
+            <div>
+                <h3 class="aviso-titulo">Mais economia</h3>
+                <p class="aviso-texto">Compre os nossos kits</p>
+            </div>
+        </a>
+    </section>
+
+    <!-- ===== LOJA ===== -->
+    <section class="loja">
+        <div class="cabecalho-secao conteudo" id="lancamentos">
+            <h2>Lançamentos</h2>
+            <a href='catalogo.html?ordem=novidades'>Ver tudo</a>
+        </div>
+        <div class="carrossel" data-lista="lancamento"></div> <!-- produtos entram pelo home.js -->
+
+        <!-- banners 1 e 2 -->
+        <div class="banners conteudo">
+            <a class='banner' href='filme.html?id=vision-quest'>
+                <img src="assets/img/banners/vision-quest.jpg" alt="Vision Quest — conheça a história da série">
+                <span class="banner-texto"><small>Série</small>Conheça Vision Quest</span>
+            </a>
+            <a class='banner' href='produto.html?id=game-wolverine'>
+                <img src="assets/img/banners/wolverine.jpg" alt="Marvel's Wolverine — pré-venda">
+                <span class="banner-texto escuro"><small>Pré-venda</small>Marvel's Wolverine</span>
+            </a>
+        </div>
+
+        <div class="cabecalho-secao conteudo">
+            <h2>Mais vendidos</h2>
+            <a href='catalogo.html?ordem=avaliacao'>Ver tudo</a>
+        </div>
+        <div class="carrossel" data-lista="mais-vendido"></div>
+
+        <!-- vistos recentemente (só aparece se a pessoa já abriu algum produto) -->
+        <div id="bloco-vistos" hidden>
+            <div class="cabecalho-secao conteudo">
+                <h2>Vistos recentemente</h2>
+            </div>
+            <div class="carrossel" id="carrossel-vistos"></div>
+        </div>
+
+        <!-- banner 3 -->
+        <div class="conteudo">
+            <a class='banner banner-largo' href='produto.html?id=game-tokon'>
+                <img src="assets/img/banners/tokon.jpg" alt="Marvel Tōkon: Fighting Souls — pré-venda">
+            </a>
+        </div>
+
+        <!-- cupom -->
+        <div class="conteudo">
+            <div class="faixa-cupom">
+                <div>
+                    <p class="faixa-cupom-titulo">Primeira compra? Ganhe 10% OFF</p>
+                    <p>Use o cupom no carrinho. Válido para todos os produtos.</p>
+                </div>
+                <button class="cupom-codigo" type="button" data-copiar="HERO10" title="Copiar cupom">HERO10</button>
+            </div>
+        </div>
+    </section>
+</main>
+
+<div id="rodape"></div> <!-- o rodapé é criado pelo layout.js -->
+
+<!-- scripts comuns a todas as páginas (a ordem importa) -->
+<script src="assets/js/dados/config.js"></script>
+<script src="assets/js/dados/produtos.js"></script>
+<script src="assets/js/dados/historias.js"></script>
+<script src="assets/js/nucleo/utils.js"></script>
+<script src="assets/js/nucleo/armazenamento.js"></script>
+<script src="assets/js/nucleo/estoque.js"></script>
+<script src="assets/js/nucleo/carrinho.js"></script>
+<script src="assets/js/nucleo/auth.js"></script>
+<script src="assets/js/nucleo/pedidos.js"></script>
+<script src="assets/js/nucleo/favoritos.js"></script>
+<script src="assets/js/nucleo/avaliacoes.js"></script>
+<script src="assets/js/componentes/produto-ui.js"></script>
+<script src="assets/js/componentes/busca.js"></script>
+<script src="assets/js/componentes/extras.js"></script>
+<script src="assets/js/componentes/layout.js"></script>
+<script src="assets/js/componentes/carrossel.js"></script>
+<!-- script só desta página -->
+<script src="assets/js/paginas/home.js"></script>
+</body>
+</html>

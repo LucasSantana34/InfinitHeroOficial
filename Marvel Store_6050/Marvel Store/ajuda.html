@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Central de ajuda | Infinity Hero</title>
+    <meta name="description" content="Entrega, pagamentos, trocas e devoluções, política de privacidade e termos de uso da Infinity Hero.">
+    <link rel="icon" href="assets/img/marca/icone-infinity-hero.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Inter:wght@400;500;600;700;800&amp;family=Questrial&amp;display=swap">
+    <link rel="stylesheet" href="assets/css/base.css">
+    <link rel="stylesheet" href="assets/css/layout.css">
+    <link rel="stylesheet" href="assets/css/componentes.css">
+    <link rel="stylesheet" href="assets/css/paginas/ajuda.css">
+</head>
+<body class="topo-solido" data-pagina="ajuda">
+<!-- textos institucionais. Os dados de contato vêm de assets/js/dados/config.js ([data-config]) -->
+
+<div id="topo"></div>
+
+<main class="conteudo pagina-ajuda">
+    <h1 class="titulo-pagina">Central de ajuda</h1>
+
+    <div class="ajuda-grade">
+        <nav class="ajuda-menu cartao" aria-label="Assuntos">
+            <a href="#como-comprar">Como comprar</a>
+            <a href="#entrega">Entrega e frete</a>
+            <a href="#pagamentos">Pagamentos</a>
+            <a href="#trocas">Trocas e devoluções</a>
+            <a href="#privacidade">Política de privacidade</a>
+            <a href="#termos">Termos de uso</a>
+            <a href="#sobre">Sobre a loja</a>
+        </nav>
+
+        <div class="ajuda-textos">
+            <section class="cartao" id="como-comprar">
+                <h2>Como comprar</h2>
+                <ol class="passos">
+                    <li>Encontre o produto pelo menu, pelas categorias ou pela busca do topo.</li>
+                    <li>Escolha a opção (cor, formato ou plataforma), a quantidade e clique em <strong>Adicionar ao carrinho</strong>.</li>
+                    <li>No carrinho, aplique um cupom e calcule o frete pelo CEP.</li>
+                    <li>Clique em <strong>Finalizar compra</strong>. Você pode entrar na sua conta, criar uma ou comprar como visitante.</li>
+                    <li>Informe o endereço, escolha a entrega e o pagamento e confirme. Pronto! Você acompanha tudo em <a href='pedido.html'>Acompanhar pedido</a>.</li>
+                </ol>
+            </section>
+
+            <section class="cartao" id="entrega">
+                <h2>Entrega e frete</h2>
+                <p>Entregamos em todo o Brasil pelos Correios (PAC e SEDEX) ou você retira na nossa loja física (<span data-config="endereco"></span>), pronto em até 2 horas.</p>
+                <ul>
+                    <li><strong>Frete grátis</strong> no PAC para compras a partir de <span data-config="freteGratis"></span>.</li>
+                    <li>O prazo começa a contar depois da aprovação do pagamento.</li>
+                    <li>Produtos em pré-venda são enviados na data de lançamento.</li>
+                    <li>Calcule o valor e o prazo na página do produto ou no carrinho.</li>
+                </ul>
+            </section>
+
+            <section class="cartao" id="pagamentos">
+                <h2>Pagamentos</h2>
+                <ul>
+                    <li><strong>Cartão de crédito:</strong> Visa, Mastercard, Elo e Amex, em até 3x sem juros (parcela mínima de R$ 20). Aprovação na hora.</li>
+                    <li><strong>Pix:</strong> <span data-config="descontoPix"></span>% de desconto. O pedido é liberado assim que o pagamento é confirmado.</li>
+                    <li><strong>Boleto:</strong> vence em 3 dias e a confirmação leva até 2 dias úteis.</li>
+                </ul>
+                <p class="caixa-aviso info">Esta é uma loja de demonstração: nenhum pagamento é cobrado de verdade.</p>
+            </section>
+
+            <section class="cartao" id="trocas">
+                <h2>Trocas e devoluções</h2>
+                <p>Você pode desistir da compra em até <span data-config="diasParaTroca"></span> dias depois de receber, como garante o Código de Defesa do Consumidor (art. 49).</p>
+                <ol class="passos">
+                    <li>Fale com a gente pelo <a href='contato.html'>formulário de contato</a> informando o número do pedido.</li>
+                    <li>Enviamos um código de postagem gratuito.</li>
+                    <li>Leve o produto, na embalagem original e com todos os acessórios, a uma agência dos Correios.</li>
+                    <li>Ao recebermos, devolvemos o valor no mesmo meio de pagamento ou enviamos um vale-compras.</li>
+                </ol>
+                <p>Produto com defeito? A garantia é de 90 dias (ou a indicada na ficha técnica). Pedidos ainda não enviados podem ser cancelados direto na página do pedido.</p>
+            </section>
+
+            <section class="cartao" id="privacidade">
+                <h2>Política de privacidade</h2>
+                <p>Levamos a sua privacidade a sério e seguimos a Lei Geral de Proteção de Dados (LGPD, Lei 13.709/2018).</p>
+                <h3>Quais dados usamos</h3>
+                <ul>
+                    <li><strong>Cadastro:</strong> nome, e-mail, CPF e celular, para identificar você e emitir o pedido.</li>
+                    <li><strong>Entrega:</strong> endereço, para enviar os produtos.</li>
+                    <li><strong>Pagamento:</strong> não guardamos o número do cartão, só a bandeira e os 4 últimos dígitos.</li>
+                    <li><strong>Navegação:</strong> carrinho, favoritos e produtos vistos, para facilitar a sua próxima visita.</li>
+                </ul>
+                <h3>Seus direitos</h3>
+                <p>Você pode pedir acesso, correção ou exclusão dos seus dados a qualquer momento pelo e-mail <span data-config="email"></span>.</p>
+                <h3>Cookies</h3>
+                <p>Usamos cookies essenciais (carrinho e login) e, se você permitir, cookies de análise. <button class="botao-texto" type="button" id="rever-cookies">Rever minha escolha de cookies</button></p>
+                <p class="caixa-aviso info">Nesta demonstração, todos os dados ficam salvos só no seu navegador (localStorage) e nada é enviado para um servidor.
+                    <button class="botao-texto" type="button" id="apagar-dados">Apagar todos os dados da loja deste navegador</button></p>
+            </section>
+
+            <section class="cartao" id="termos">
+                <h2>Termos de uso</h2>
+                <ol class="passos">
+                    <li>Ao usar o site, você concorda com estes termos e com a política de privacidade.</li>
+                    <li>Os preços e o estoque podem mudar sem aviso; vale o preço mostrado no momento da compra.</li>
+                    <li>As imagens são ilustrativas. Confira as medidas e detalhes na ficha técnica.</li>
+                    <li>Cupons não são cumulativos e podem ter valor mínimo de compra.</li>
+                    <li>A conta é pessoal: guarde sua senha e não compartilhe com outras pessoas.</li>
+                    <li>Pedidos com suspeita de fraude podem ser cancelados, com devolução integral do valor.</li>
+                </ol>
+            </section>
+
+            <section class="cartao" id="sobre">
+                <h2>Sobre a loja</h2>
+                <p><span data-config="nome"></span> é um projeto educacional de loja virtual feito com HTML, CSS e JavaScript.
+                    Marvel e os personagens citados pertencem aos seus donos; esta loja não tem ligação com a marca.</p>
+                <ul class="dados-loja">
+                    <li><strong>CNPJ:</strong> <span data-config="cnpj"></span></li>
+                    <li><strong>Endereço:</strong> <span data-config="endereco"></span></li>
+                    <li><strong>E-mail:</strong> <span data-config="email"></span></li>
+                    <li><strong>Telefone:</strong> <span data-config="telefone"></span> · <span data-config="horario"></span></li>
+                </ul>
+            </section>
+        </div>
+    </div>
+</main>
+
+<div id="rodape"></div>
+
+<!-- scripts comuns a todas as páginas (a ordem importa) -->
+<script src="assets/js/dados/config.js"></script>
+<script src="assets/js/dados/produtos.js"></script>
+<script src="assets/js/dados/historias.js"></script>
+<script src="assets/js/nucleo/utils.js"></script>
+<script src="assets/js/nucleo/armazenamento.js"></script>
+<script src="assets/js/nucleo/estoque.js"></script>
+<script src="assets/js/nucleo/carrinho.js"></script>
+<script src="assets/js/nucleo/auth.js"></script>
+<script src="assets/js/nucleo/pedidos.js"></script>
+<script src="assets/js/nucleo/favoritos.js"></script>
+<script src="assets/js/nucleo/avaliacoes.js"></script>
+<script src="assets/js/componentes/produto-ui.js"></script>
+<script src="assets/js/componentes/busca.js"></script>
+<script src="assets/js/componentes/extras.js"></script>
+<script src="assets/js/componentes/layout.js"></script>
+<script src="assets/js/paginas/ajuda.js"></script>
+</body>
+</html>

@@ -1,0 +1,51 @@
+Fotos dos personagens (página personagens.html)
+Origem: imagens dos artigos da Wikipédia em inglês (cenas e materiais oficiais dos filmes e séries). Direitos dos estúdios Marvel/Disney.
+Uso educacional. Para trocar uma foto, substitua o arquivo <id>.webp com o mesmo nome.
+
+agatha.webp  <-  Kathryn_Hahn_as_Agatha_Harkness.png
+bruce-banner.webp  <-  Edward_Norton_and_Mark_Ruffalo_as_Bruce_Banner_Hulk.jpg
+bucky-barnes.webp  <-  Sebastian_Stan_as_Bucky_Barnes.jpg
+carol-danvers.webp  <-  Brie_Larson_as_Carol_Danvers.jpeg
+clint-barton.webp  <-  Jeremy_Renner_as_Hawkeye.jpg
+deadpool.webp  <-  Ryan_Reynolds_as_Deadpool_2016.jpg
+drax.webp  <-  Dave_Bautista_as_Drax.jpg
+gamora.webp  <-  Zoe_Saldana_as_Gamora.jpeg
+groot.webp  <-  Vin_Diesel_as_Groot.jpeg
+hope-van-dyne.webp  <-  Evangeline_Lilly_as_Wasp.jpeg
+james-rhodes.webp  <-  Terrence_Howard_and_Don_Cheadle_as_James_Rhodes.jpg
+jane-foster.webp  <-  Jane_Foster_as_Mighty_Thor.jpg
+justiceiro.webp  <-  Jon_Bernthal_as_Frank_Castle.jpg
+kamala-khan.webp  <-  Iman_Vellani_as_Kamala_Khan.png
+kate-bishop.webp  <-  Hailee_Steinfeld_as_Kate_Bishop.jpg
+marc-spector.webp  <-  Oscar_Isaac_as_Marc_Spector,_Steven_Grant,_and_Jake_Lockley_in_Moon_Knight.jpg
+matt-murdock.webp  <-  Charlie_Cox_Daredevil.jpg
+maya-lopez.webp  <-  Alaqua_Cox_as_Maya_Lopez.png
+mj.webp  <-  Zendaya_as_MJ.jpeg
+natasha-romanoff.webp  <-  Scarlett_Johansson_as_Black_Widow.jpg
+nebulosa.webp  <-  Karen_Gillan_as_Nebula.png
+nick-fury.webp  <-  Samuel_L._Jackson_as_Nick_Fury_in_The_Avengers_(2012_film).jpg
+o-vigia.webp  <-  Uatu-WhatIf-Poster.jpg
+peggy-carter.webp  <-  Hayley_Atwell_as_Peggy_Carter.jpg
+pepper-potts.webp  <-  Gwyneth_Paltrow_as_Pepper_Potts.jpg
+peter-parker.webp  <-  Tom_Holland_as_Spider-Man.jpg
+peter-quill.webp  <-  Chris_Pratt_as_Peter_Quill.jpeg
+rei-do-crime.webp  <-  Vincent_D'Onofrio_as_Wilson_Fisk_in_Daredevil_(TV_series).jpg
+rio-vidal.webp  <-  Aubrey_Plaza_as_Death_Rio_Vidal.jpg
+rocket.webp  <-  Rocket_Raccoon_singing_in_a_spaceship,_from_Guardians_of_the_Galaxy_Vol_3,_2023.png
+sam-wilson.webp  <-  Anthony_Mackie_as_Captain_America.jpeg
+scott-lang.webp  <-  Paul_Rudd_as_Ant-Man.jpg
+shang-chi.webp  <-  Simu_Liu_as_Shang-Chi.jpg
+sharon-carter.webp  <-  Sharon_Carter_in_Falcon_&_The_Winter_Soldier.jpg
+shuri.webp  <-  Letitia_Wright_as_Shuri_in_Black_Panther_Wakanda_Forever_poster.jpg
+stephen-strange.webp  <-  Benedict_Cumberbatch_as_Doctor_Strange.jpeg
+steve-rogers.webp  <-  Chris_Evans_as_Steve_Rogers_Captain_America.jpg
+sylvie.webp  <-  Sophia_Di_Martino_as_Sylvie.jpeg
+tchalla.webp  <-  Chadwick_Boseman_as_T'Challa.jpg
+thaddeus-ross.webp  <-  Screenshot_of_William_Hurt_and_Harrison_Ford_as_Thaddeus_Ross.jpg
+thanos.webp  <-  Josh_Brolin_as_Thanos.jpeg
+thor.webp  <-  Chris_Hemsworth_as_Thor.jpg
+tony-stark.webp  <-  Robert_Downey_Jr._as_Tony_Stark_in_Avengers_Infinity_War.jpg
+visao.webp  <-  Paul_Bettany_as_Vision.jpg
+wanda-maximoff.webp  <-  Elizabeth_Olsen_as_Wanda_Maximoff.jpg
+wong.webp  <-  Benedict_Wong_as_Wong.jpg
+yelena-belova.webp  <-  Florence_Pugh_as_Yelena_Belova.jpg

@@ -1,0 +1,205 @@
+/* =====================================================================
+   BASE — vale para TODAS as páginas
+   Variáveis (cores, fontes, medidas), reset, tipografia, botões e formulários.
+   Para mudar a cara do site inteiro, comece pelas variáveis em :root.
+   ===================================================================== */
+
+/* fontes (Anton, Inter, Questrial): carregadas por <link> no <head> de cada página — abre mais rápido que @import aqui */
+
+:root {
+    /* ---------- cores da marca ---------- */
+    --verde-noite: #14231b;      /* fundo do topo/rodapé (verde quase preto) */
+    --verde-noite-2: #0e1a14;    /* rodapé */
+    --verde-destaque: #17c900;   /* verde do "encontro." do hero */
+    --vermelho: #e62429;         /* vermelho Marvel: botões principais e contadores */
+    --vermelho-escuro: #c41d22;
+    --laranja: #b64400;          /* etiqueta "Novo" */
+
+    /* ---------- neutros ---------- */
+    --fundo: #e6e9e7;            /* cinza claro das áreas de conteúdo */
+    --superficie: #ffffff;       /* janelas/cartões */
+    --superficie-2: #f2f2f4;     /* caixas internas */
+    --texto: #1d1d1f;            /* texto principal */
+    --texto-2: #6e6e73;          /* texto de apoio */
+    --borda: #d4d6d9;
+    --sucesso: #138a36;
+    --erro: #c0262d;
+    --aviso: #9a6a00;
+
+    /* ---------- fontes ---------- */
+    --fonte-titulo: "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", sans-serif;
+    --fonte-texto: "Century Gothic", "Questrial", "Futura", sans-serif;
+
+    /* ---------- medidas ---------- */
+    --raio: 18px;                /* cantos das janelas */
+    --raio-p: 12px;              /* cantos de campos e caixas menores */
+    --sombra: 0 4px 20px rgba(0, 0, 0, 0.08);
+    --sombra-forte: 0 10px 34px rgba(0, 0, 0, 0.16);
+    --margem-tela: clamp(24px, 5vw, 70px);         /* respiro lateral do site */
+    --largura-max: 1460px;
+    --altura-topo: 84px;
+}
+
+@media (max-width: 800px) {
+    :root { --margem-tela: 16px; --altura-topo: 64px; }
+}
+
+/* ---------- reset ---------- */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+    font-family: var(--fonte-texto);
+    background-color: var(--fundo);
+    color: var(--texto);
+    line-height: 1.6;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow-x: clip; /* nada passa da largura da tela no celular */
+}
+
+body > main { flex: 1; }
+
+img { max-width: 100%; display: block; }
+a { color: inherit; }
+button { font: inherit; color: inherit; }
+ul, ol { list-style: none; }
+[hidden] { display: none !important; } /* "hidden" sempre esconde, mesmo com display: flex/grid */
+
+:focus-visible { outline: 2px solid var(--vermelho); outline-offset: 3px; }
+
+.sr-only {
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+}
+
+/* ---------- tipografia ---------- */
+h1, h2, h3, h4 { font-family: var(--fonte-titulo); font-weight: 600; letter-spacing: -0.01em; line-height: 1.25; }
+
+.titulo-secao {
+    font-size: clamp(1.6rem, 3.2vw, 2.6rem);
+    text-align: center;
+    margin-bottom: 36px;
+}
+
+.texto-apoio { color: var(--texto-2); font-size: 0.92rem; }
+
+.preco { font-family: var(--fonte-titulo); font-weight: 700; }
+.preco-gratis { color: #12813a; letter-spacing: 0.02em; } /* jogos gratuitos: no lugar do preço */
+.preco-antigo { color: var(--texto-2); text-decoration: line-through; font-size: 0.85em; font-weight: 400; }
+
+/* ---------- containers ---------- */
+.conteudo {
+    width: 100%;
+    max-width: calc(var(--largura-max) + var(--margem-tela) * 2);
+    margin: 0 auto;
+    padding: 0 var(--margem-tela);
+}
+
+.cartao {
+    background: var(--superficie);
+    border-radius: var(--raio);
+    box-shadow: var(--sombra);
+    padding: 28px;
+}
+
+@media (max-width: 800px) { .cartao { padding: 20px; } }
+
+/* ---------- botões ---------- */
+.botao {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 14px 30px;
+    border: 1.5px solid transparent;
+    border-radius: 999px;
+    font-family: var(--fonte-titulo);
+    font-size: 0.95rem;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 0.2s, color 0.2s, border-color 0.2s, transform 0.1s;
+    white-space: nowrap;
+}
+
+.botao:active { transform: scale(0.98); }
+.botao:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.botao-principal { background: var(--vermelho); color: #fff; }
+.botao-principal:hover:not(:disabled) { background: var(--vermelho-escuro); }
+
+.botao-escuro { background: var(--texto); color: #fff; }
+.botao-escuro:hover:not(:disabled) { background: #000; }
+
+.botao-contorno { background: transparent; border-color: var(--texto); color: var(--texto); }
+.botao-contorno:hover:not(:disabled) { background: var(--texto); color: #fff; }
+
+.botao-texto {
+    background: none; border: none; padding: 4px 0; cursor: pointer;
+    color: var(--texto-2); text-decoration: underline; font-size: 0.88rem;
+}
+.botao-texto:hover { color: var(--texto); }
+
+.botao-largo { width: 100%; }
+.botao-pequeno { padding: 9px 18px; font-size: 0.85rem; }
+
+.botao .giro {
+    width: 18px; height: 18px; border-radius: 50%;
+    border: 2px solid rgba(255, 255, 255, 0.4); border-top-color: #fff;
+    animation: girar 0.8s linear infinite;
+}
+@keyframes girar { to { transform: rotate(360deg); } }
+
+/* ---------- formulários ---------- */
+.campo { display: flex; flex-direction: column; gap: 6px; font-size: 0.88rem; }
+.campo > span { font-weight: 500; font-family: var(--fonte-titulo); }
+
+.campo input,
+.campo select,
+.campo textarea {
+    font: inherit;
+    font-size: 0.95rem;
+    padding: 12px 14px;
+    border: 1px solid var(--borda);
+    border-radius: var(--raio-p);
+    background: #fff;
+    color: var(--texto);
+    width: 100%;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.campo input:focus,
+.campo select:focus,
+.campo textarea:focus { outline: none; border-color: var(--texto); box-shadow: 0 0 0 3px rgba(29, 29, 31, 0.08); }
+
+.campo.invalido input,
+.campo.invalido select,
+.campo.invalido textarea { border-color: var(--erro); }
+
+.campo .erro-campo { color: var(--erro); font-size: 0.8rem; min-height: 0; }
+.campo:not(.invalido) .erro-campo { display: none; }
+
+.grade-campos { display: grid; grid-template-columns: repeat(6, 1fr); gap: 16px; }
+.grade-campos .c-6 { grid-column: span 6; }
+.grade-campos .c-4 { grid-column: span 4; }
+.grade-campos .c-3 { grid-column: span 3; }
+.grade-campos .c-2 { grid-column: span 2; }
+
+@media (max-width: 640px) {
+    .grade-campos .c-4, .grade-campos .c-3 { grid-column: span 6; }
+    .grade-campos .c-2 { grid-column: span 3; }
+}
+
+.caixa-aviso {
+    display: flex; gap: 12px; align-items: flex-start;
+    padding: 14px 16px; border-radius: var(--raio-p);
+    background: #fff7e0; color: #5c4300; font-size: 0.86rem; line-height: 1.5;
+}
+.caixa-aviso.info { background: #eef3ff; color: #1f3a7a; }
+.caixa-aviso.ok { background: #e7f6ec; color: #0d5c25; }
+.caixa-aviso.erro { background: #fdecec; color: #8a1b20; }
+
+.icone { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }

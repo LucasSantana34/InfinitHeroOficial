@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Produto | Infinity Hero</title>
+    <meta name="description" content="Detalhes, fotos, preço e avaliações do produto na Infinity Hero.">
+    <link rel="icon" href="assets/img/marca/icone-infinity-hero.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Inter:wght@400;500;600;700;800&amp;family=Questrial&amp;display=swap">
+    <link rel="stylesheet" href="assets/css/base.css">
+    <link rel="stylesheet" href="assets/css/layout.css">
+    <link rel="stylesheet" href="assets/css/componentes.css">
+    <link rel="stylesheet" href="assets/css/paginas/produto.css">
+</head>
+<body class="topo-solido" data-pagina="produto">
+<!-- produto.html?id=boneco-groot : o conteúdo é montado pelo produto.js a partir do catálogo -->
+
+<div id="topo"></div>
+
+<main>
+    <div class="conteudo" id="produto-pagina"></div>
+
+    <section class="relacionados" id="relacionados" hidden>
+        <div class="conteudo"><h2>Você também pode gostar</h2></div>
+        <div class="carrossel" id="carrossel-relacionados"></div>
+    </section>
+
+    <section class="relacionados" id="vistos" hidden>
+        <div class="conteudo"><h2>Vistos recentemente</h2></div>
+        <div class="carrossel" id="carrossel-vistos"></div>
+    </section>
+</main>
+
+<div id="rodape"></div>
+
+<!-- scripts comuns a todas as páginas (a ordem importa) -->
+<script src="assets/js/dados/config.js"></script>
+<script src="assets/js/dados/produtos.js"></script>
+<script src="assets/js/dados/historias.js"></script>
+<script src="assets/js/nucleo/utils.js"></script>
+<script src="assets/js/nucleo/armazenamento.js"></script>
+<script src="assets/js/nucleo/estoque.js"></script>
+<script src="assets/js/nucleo/carrinho.js"></script>
+<script src="assets/js/nucleo/auth.js"></script>
+<script src="assets/js/nucleo/pedidos.js"></script>
+<script src="assets/js/nucleo/favoritos.js"></script>
+<script src="assets/js/nucleo/avaliacoes.js"></script>
+<script src="assets/js/componentes/produto-ui.js"></script>
+<script src="assets/js/componentes/busca.js"></script>
+<script src="assets/js/componentes/extras.js"></script>
+<script src="assets/js/componentes/layout.js"></script>
+<script src="assets/js/componentes/carrossel.js"></script>
+<script src="assets/js/paginas/produto.js"></script>
+</body>
+</html>

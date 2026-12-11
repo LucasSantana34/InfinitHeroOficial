@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Finalizar compra | Infinity Hero</title>
+    <meta name="description" content="Finalize sua compra na Infinity Hero: entrega, pagamento com cartão, Pix ou boleto.">
+    <link rel="icon" href="assets/img/marca/icone-infinity-hero.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Inter:wght@400;500;600;700;800&amp;family=Questrial&amp;display=swap">
+    <link rel="stylesheet" href="assets/css/base.css">
+    <link rel="stylesheet" href="assets/css/layout.css">
+    <link rel="stylesheet" href="assets/css/componentes.css">
+    <link rel="stylesheet" href="assets/css/paginas/carrinho.css">
+    <link rel="stylesheet" href="assets/css/paginas/checkout.css">
+</head>
+<body class="topo-solido" data-pagina="checkout">
+<!-- COMPRA FAKE: tudo acontece no navegador, nenhum pagamento é enviado para lugar nenhum -->
+
+<div id="topo"></div>
+
+<main class="conteudo pagina-checkout">
+    <ol class="etapas" aria-label="Etapas da compra">
+        <li class="feita"><a href='carrinho.html'>Carrinho</a></li>
+        <li class="atual" aria-current="step">Entrega e pagamento</li>
+        <li>Confirmação</li>
+    </ol>
+
+    <div class="caixa-aviso demo">
+        <svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/></svg>
+        <span><strong>Compra de demonstração.</strong> Nenhum valor é cobrado e os dados não saem do seu navegador.
+        Cartões de teste: <code>4111 1111 1111 1111</code> (aprovado) e <code>4000 0000 0000 0002</code> (recusado).</span>
+    </div>
+
+    <div id="checkout-conteudo"></div> <!-- montado pelo checkout.js -->
+</main>
+
+<!-- tela de "processando pagamento" -->
+<div class="processando" id="processando" hidden>
+    <div class="processando-caixa" role="alertdialog" aria-live="assertive" aria-label="Processando pagamento">
+        <span class="processando-giro"></span>
+        <p id="processando-texto">Processando pagamento...</p>
+    </div>
+</div>
+
+<div id="rodape"></div>
+
+<!-- scripts comuns a todas as páginas (a ordem importa) -->
+<script src="assets/js/dados/config.js"></script>
+<script src="assets/js/dados/produtos.js"></script>
+<script src="assets/js/dados/historias.js"></script>
+<script src="assets/js/nucleo/utils.js"></script>
+<script src="assets/js/nucleo/armazenamento.js"></script>
+<script src="assets/js/nucleo/estoque.js"></script>
+<script src="assets/js/nucleo/carrinho.js"></script>
+<script src="assets/js/nucleo/auth.js"></script>
+<script src="assets/js/nucleo/pedidos.js"></script>
+<script src="assets/js/nucleo/favoritos.js"></script>
+<script src="assets/js/nucleo/avaliacoes.js"></script>
+<script src="assets/js/componentes/produto-ui.js"></script>
+<script src="assets/js/componentes/busca.js"></script>
+<script src="assets/js/componentes/extras.js"></script>
+<script src="assets/js/componentes/layout.js"></script>
+<script src="assets/js/componentes/resumo.js"></script>
+<script src="assets/js/componentes/endereco.js"></script>
+<script src="assets/js/paginas/checkout.js"></script>
+</body>
+</html>
